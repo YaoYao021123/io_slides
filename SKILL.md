@@ -23,9 +23,9 @@ One HTML file means zero dependencies, zero build steps, zero "it works on my ma
 
 Follow this end-to-end flow for the best results. Each step builds on the previous one, and the user gets review opportunities at every stage.
 
-### Step 1: Gather requirements & generate text draft
+### Step 1: Gather requirements, fit intent, and generate text draft
 
-When the user describes their presentation needs, first produce a **text-only draft** — an outline of what each slide should say, organized by slide number. Include: slide titles, bullet points, key metrics, chart descriptions, speaker assignments. This gives the user something concrete to review before any visual work begins.
+When the user describes their presentation needs, first produce a **text-only draft** — an outline of what each slide should say, organized by slide number. Include: slide titles, bullet points, key metrics, chart descriptions, speaker assignments, and a **layout budget** for each slide. This gives the user something concrete to review before any visual work begins.
 
 Present the draft in a structured format:
 ```
@@ -35,9 +35,26 @@ Slide 3 (Chart + Metrics): [Title] — Key data points, metrics to highlight
 ...
 ```
 
+For every slide in the draft, add a short budget note such as:
+- `Title budget: <= 10 words`
+- `Body budget: <= 4 bullets or <= 45 words`
+- `Card budget: 3 cards max`
+- `Chart density: exact numeric / conceptual / none`
+
 Wait for the user to review and approve the draft. They may adjust content, add data, or restructure the flow.
 
-### Step 2: Collect assets
+### Step 2: Run the pattern fit checklist
+
+Before collecting assets or generating HTML, decide whether each slide is actually using the right pattern.
+
+Pattern fit checklist:
+- Is this an **information-dense** slide or a **statement** slide?
+- Does it need a **horizontal** structure, **vertical** stack, or a true **grid**?
+- Should date, team, logo, CTA, or contact blocks be removed instead of merely shrunk?
+- Is this better as a recurring academic pattern than a generic pitch-deck layout?
+- If the same slide needs 3 structural tweaks later in the debugger, stop micro-tuning and refit the pattern.
+
+### Step 3: Collect assets
 
 Before generating the HTML, gather any assets the user wants to include:
 - **Images** — screenshots, logos, diagrams. Convert to base64 for single-file embedding.
@@ -46,23 +63,31 @@ Before generating the HTML, gather any assets the user wants to include:
 
 The configurator (`assets/slide-builder.html`) handles all of this interactively — the user uploads images, picks a theme, builds the slide structure, and exports a prompt. Alternatively, the user can provide assets directly in the conversation.
 
-### Step 3: Generate the HTML slides
+### Step 4: Generate the HTML slides
 
 Read `references/skeleton.md` as the base template — it is a **complete, runnable HTML file** with a working 3-slide demo (Cover + Divider + Chart+Metrics). Pick the palette the user chose (from `references/palettes.md`), replace the `:root` block, and add content slides using the copy-paste blocks in `references/components.md`.
 
-### Step 4: Visual review with the debugger
+Use the layout budget from Step 1 to keep every slide within the visual density the chosen pattern can actually support. If the content exceeds the budget, switch to a better pattern instead of shrinking everything.
+
+### Step 5: Visual review with the debugger
 
 Open `assets/slide-debugger.html` in a browser and load the generated slides. The user can:
 - **Inspect & adjust** — click elements to modify font size, weight, color, spacing, width, opacity
+- **Inspect constraints** — view the nearest layout-constraining ancestors before assuming a width or max-width tweak will work
 - **Edit text** — directly modify text content in the sidebar (with undo support)
 - **Scan issues** — auto-detect overflow, clipped content, small fonts
 - **Navigate slides** — check every slide with prev/next or arrow keys
 
-When the user exports changes (CSS or HTML), apply them to the original file.
+When the user exports changes:
+- Use **clean semantic export** by default for maintainable results
+- Use **unsafe geometry export** only when the user explicitly wants to preserve fragile geometry or selector-based fixes
 
-### Step 5: Iterate if needed
+### Step 6: Iterate if needed
 
-If the user wants significant content changes, go back to Step 1 or 3. For minor tweaks, the debugger handles them directly.
+If the user wants significant content changes, go back to Step 1, 2, or 4. For minor tweaks, the debugger handles them directly.
+
+Hard stop rule:
+- If one slide requires **3 structural tweaks** in the debugger (for example repeated width, max-width, padding, or geometry corrections), do **not** keep patching. Go back to the pattern selection step and rebuild that slide.
 
 ## Quick start
 
@@ -71,6 +96,8 @@ If the user wants significant content changes, go back to Step 1 or 3. For minor
 3. **Pick a palette** — read `references/palettes.md` and choose the palette the user selected. Each palette defines 4 colors (bg, surface, accent, accent-light) with full CSS variable mappings. Paste the `:root` block into the skeleton. If the user provides their own 4-color palette (e.g., from [ColorHunt](https://colorhunt.co/palettes/popular)), derive the CSS variables following the custom palette rules at the bottom of `palettes.md`.
 4. **Build slides** — copy the full `<div class="slide">...</div>` blocks from `references/components.md`. Each pattern is complete with HTML structure, chart canvas IDs, and required JS init code. Follow the checklist at the bottom of that file when adding each slide.
 5. **Test** — open in browser, check scaling (arrow keys), chart rendering, double-click fullscreen.
+
+For academic or course presentations, prefer variants and recurring layouts over pitch-style CTA framing.
 
 ## Configurator (assets/slide-builder.html)
 
@@ -82,7 +109,7 @@ A standalone web app that the user can open in any browser. It provides:
 - **Basic info** — title, subtitle, date
 - **Team members** — add/remove, name + role
 - **Slide builder** — add slides by pattern type, reorder (up/down), duplicate, delete, click to edit content
-- **Slide editor** — for each slide: title, pattern, content notes, chart data, key metrics
+- **Slide editor** — for each slide: title, pattern, content notes, chart data, key metrics, and optional academic planning metadata
 - **Export** — two options:
   1. **Export JSON** — full configuration as JSON (includes base64 images)
   2. **Generate Prompt for Claude** — produces a natural language prompt that references this skill and includes all the user's choices, ready to paste into Claude Code
@@ -97,12 +124,12 @@ Open `assets/slide-debugger.html` in a browser, then load the slides.html file. 
 
 - **Inspect mode** — toggle on, then click any element in the preview to select it
 - **Property editor** — adjust font-size (slider), font-weight, line-height, color (picker + hex), padding (4-direction), margin-bottom, width, max-width, opacity
+- **Constraint chain** — inspect the nearest ancestors that constrain the selected element (`display`, grid/flex context, width, max-width, overflow, transform)
 - **Text editing** — directly edit the text content of any selected element (debounced, with undo to restore original text)
 - **Live preview** — all changes apply immediately in the embedded iframe
 - **Scan Issues** — auto-detects: text overflow, content clipped by `overflow:hidden`, elements extending outside safe viewport, font sizes below 14px
 - **Changes log** — tracks all modifications with one-click undo per change
-- **Export CSS** — generates clean CSS override rules to paste into the slides `<style>`
-- **Export HTML** — generates the modified full HTML with changes applied
+- **Export CSS / HTML** — clean export by default, unsafe export only when geometry or fragile selectors are unavoidable
 - **Slide navigation** — prev/next buttons and arrow keys to browse slides while inspecting
 
 When the user exports CSS or HTML from the debugger, apply those changes to the original slides.html file.
@@ -112,14 +139,14 @@ When the user exports CSS or HTML from the debugger, apply those changes to the 
 ```
 scale-wrapper (viewport, theme bg)
   └─ presentation-stage (fixed 1920x1080, auto-scaled via transform)
-       └─ slide (absolute positioned, opacity transition)
+       └─ slide (absolute positioned, display-gated visibility)
             └─ safe-viewport (5%-95% vertical, centers content)
                  └─ content-wrapper / unified-slide (actual content)
 ```
 
 Key behaviors:
 - **Auto-scaling**: JS calculates `min(viewportW/1920, viewportH/1080)` and applies `transform: scale(k)`. Responsive to resize and orientation change.
-- **Slide transitions**: Cross-fade via `opacity` + `visibility` with 0.6s transition.
+- **Slide transitions**: Prefer `display: none/block` or an equivalent non-ghosting approach instead of relying on opacity + visibility cross-fades.
 - **Chart lazy-init**: Charts are created only when their slide first becomes active, using `window.__xxxInited` flags.
 - **Keyboard nav**: Arrow keys (left/up = prev, right/down = next). Double-click for fullscreen.
 
@@ -166,6 +193,9 @@ Every slide should follow one of these patterns. Mixing them creates visual rhyt
 ### Pattern 1: Cover slide
 Full-bleed centered layout. Title with gradient or solid accent (100-112px, weight 900). Subtitle. Team grid. Date.
 
+Academic variant:
+- `cover-no-date` — for course decks, research presentations, or academic finals where date/team/logo blocks are optional and should be omitted rather than shrunk.
+
 ### Pattern 2: Part divider
 Centered announcement card with accent-colored background. Part number + title + speaker name.
 
@@ -174,6 +204,9 @@ Left 70% = chart area with title + canvas. Right 30% = 3 stacked key metric card
 
 ### Pattern 4: Two-panel analysis
 Equal or near-equal two-column layout. Each column is an independent card with chart + text. Good for comparisons.
+
+Academic variant:
+- `analysis-4-card-academic` — for repeatable policy / lesson / framework pages where a 2x2 or 4-card layout communicates recurring analysis better than generic two-panel storytelling.
 
 ### Pattern 5: Reason cards + sidebar
 Left: 3 vertically stacked reason cards (numbered icon + title + body + highlight). Right: contrasting card (risk/summary).
@@ -209,7 +242,15 @@ Numbered list of topics with speaker assignments in a 1- or 2-column grid. For t
 Grid of items each with a gradient icon, title, and short description. For feature lists, service offerings, capability overviews.
 
 ### Pattern 16: Closing / CTA
-Thank-you message with call-to-action and contact info cards. Every presentation needs one.
+Treat this as a family, not a single sales-style ending.
+
+- `closing` — valid when the user truly wants thank-you, CTA, or contact information
+- `closing-summary-wide` — academic default for recap, recurring takeaways, and final synthesis
+
+Academic default:
+- summary + recurring pattern + final takeaway
+- no forced contact card
+- no fake CTA if the deck is a course, class, or academic review
 
 ### Pattern 17: Comparison Table
 Structured table comparing options across criteria with color-coded values. For feature comparison, scenario analysis.
@@ -230,6 +271,20 @@ For complete, copy-paste-ready HTML + JS code for each pattern, read `references
 | Body text | 18-22px | 400-600 | var(--text-primary) |
 | Metric value | 34px | 900 | Accent |
 | Small detail | 14-18px | 400 | var(--text-muted) |
+
+### Pattern fit and content budgets
+
+Use these as planning defaults before generating HTML:
+
+| Pattern | Title budget | Body budget | Structural budget |
+|---------|--------------|-------------|-------------------|
+| Cover / cover-no-date | <= 10 words | subtitle <= 18 words | team/date/logo blocks are optional, not mandatory |
+| Chart + Metrics | <= 8 words | narrative <= 35 words | 3 primary metrics + 4 secondary max |
+| Two-panel / analysis-4-card-academic | <= 8 words | each panel/card <= 28 words | choose 2 panels or 4 academic cards, not both |
+| Quote / Statement | <= 18 words | no supporting paragraph unless truly short | use for statements, not dense explanations |
+| Closing / closing-summary-wide | quote/final takeaway <= 16 words | recap block <= 3 repeated takeaways | avoid contact/CTA blocks unless explicitly requested |
+
+If a slide exceeds its budget, refit the pattern instead of shrinking typography into submission.
 
 ### Spacing system
 - Slide title to content: **40px**
