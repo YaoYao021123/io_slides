@@ -26,6 +26,15 @@
   .sidebar-section-title{font-size:12px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
   .sidebar-section-title::before{content:'';width:2px;height:12px;background:var(--accent);border-radius:1px}
   .sidebar-scroll{flex:1;overflow-y:auto}
+  .upload-card{position:relative;border:1px dashed rgba(194,65,12,.28);border-radius:16px;background:linear-gradient(180deg,#FFF8F3 0%,#FFFFFF 100%);padding:16px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:174px;text-align:center;transition:.18s ease;overflow:hidden}
+  .upload-card:hover{border-color:rgba(194,65,12,.52);box-shadow:0 10px 22px rgba(194,65,12,.08)}
+  .upload-card.dragover{border-color:var(--accent2);background:linear-gradient(180deg,#FFF2E8 0%,#FFFFFF 100%);box-shadow:0 0 0 3px rgba(234,88,12,.10)}
+  .upload-card input{position:absolute;inset:0;opacity:0;cursor:pointer}
+  .upload-icon{width:88px;height:88px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .upload-card-title{font-size:13px;font-weight:700;color:var(--text);line-height:1.45}
+  .upload-card-sub{font-size:11px;color:var(--text2);line-height:1.5;max-width:220px}
+  .upload-card-file{display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:6px 10px;border-radius:999px;background:rgba(194,65,12,.08);color:var(--accent);font-size:11px;font-weight:700;max-width:100%;word-break:break-all}
+  .upload-card-file.empty{background:var(--surface2);color:var(--text2);font-weight:600}
 
   /* Iframe area */
   .preview-area{flex:1;position:relative;background:#000;display:flex;align-items:center;justify-content:center}
@@ -95,6 +104,36 @@
   .change-kind{display:inline-block;padding:1px 6px;border-radius:999px;font-size:10px;font-weight:700;flex-shrink:0}
   .change-kind.single{background:rgba(3,105,161,.08);color:var(--info)}
   .change-kind.group{background:rgba(194,65,12,.08);color:var(--accent)}
+  .change-kind.geometry{background:rgba(22,163,74,.1);color:var(--success)}
+  .history-item{border:1px solid var(--border);border-radius:8px;padding:10px;margin-bottom:8px;background:var(--surface2)}
+  .history-item.active{border-color:var(--accent);box-shadow:0 0 0 1px rgba(194,65,12,.15)}
+  .history-item .top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .history-item .name{font-size:12px;font-weight:700;color:var(--text)}
+  .history-item .meta{font-size:11px;color:var(--text2);line-height:1.4}
+  .backend-status{font-size:11px;color:var(--text2)}
+  .backend-status.ok{color:var(--success)}
+  .backend-status.off{color:var(--text2)}
+  .btn.active-tool{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.active-tool:hover{background:var(--accent2)}
+  .context-menu{position:fixed;z-index:10000;min-width:200px;background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:0 20px 40px rgba(0,0,0,.12);padding:8px;display:none}
+  .context-menu.show{display:block}
+  .context-menu button{width:100%;text-align:left;border:none;background:transparent;padding:9px 10px;border-radius:8px;font-size:12px;color:var(--text);cursor:pointer}
+  .context-menu button:hover{background:var(--surface2)}
+  .context-menu .menu-label{padding:6px 10px 8px;font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.04em}
+  .geometry-note{font-size:11px;color:var(--text2);background:var(--surface2);border-radius:8px;padding:8px 10px;margin-bottom:12px;line-height:1.45}
+  .geometry-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .constraint-card{border:1px solid var(--border);border-radius:10px;padding:10px;background:var(--surface2);margin-bottom:8px}
+  .constraint-card.blame{border-color:rgba(194,65,12,.35);box-shadow:0 0 0 1px rgba(194,65,12,.08)}
+  .constraint-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .constraint-name{font-size:12px;font-weight:700;color:var(--text)}
+  .constraint-meta{font-size:11px;color:var(--text2);line-height:1.45}
+  .constraint-badge{display:inline-block;padding:2px 6px;border-radius:999px;background:rgba(3,105,161,.08);color:var(--info);font-size:10px;font-weight:700}
+  .constraint-badge.blame{background:rgba(194,65,12,.1);color:var(--accent)}
+  .warning-card{background:rgba(234,88,12,.08);border:1px solid rgba(194,65,12,.24);border-radius:10px;padding:10px;font-size:12px;line-height:1.5;color:var(--text)}
+  .warning-card strong{color:var(--accent)}
+  .export-mode{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--surface2);border-radius:8px;padding:4px 8px}
+  .export-mode label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.04em}
+  .export-mode select{border:none;background:transparent;color:var(--text);font-size:12px;font-weight:600;outline:none;font-family:inherit}
 
   /* Slide nav in header */
   .slide-nav{display:flex;align-items:center;gap:6px}
@@ -133,11 +172,28 @@
     <button class="btn btn-sm" id="langToggle" onclick="toggleLangDbg()">中文</button>
     <button class="btn btn-sm" onclick="scanIssues()" id="btnScan" title="Auto-detect overflow and layout issues">Scan Issues</button>
     <button class="btn btn-sm" onclick="toggleInspect()" id="btnInspect" title="Toggle inspect mode (click elements)">Inspect</button>
+    <button class="btn btn-sm" onclick="toggleFormatBrush()" id="btnFormatBrush" title="Capture text styles from the selected element and paint them onto another element">Format Brush</button>
     <button class="btn btn-sm btn-danger" onclick="clearChanges()" id="btnClear">Clear All</button>
   </div>
   <div class="header-spacer"></div>
+  <div class="export-mode">
+    <label for="exportMode" id="exportModeLabel">Export</label>
+    <select id="exportMode">
+      <option value="clean">Clean</option>
+      <option value="unsafe">Unsafe</option>
+    </select>
+  </div>
+  <button class="btn btn-sm" onclick="saveLocalBundle()" id="btnSaveLocal" disabled title="Requires serve.py backend">Save Local</button>
+  <button class="btn btn-sm" onclick="exportChanges()" id="btnExportChanges">Export Changes</button>
   <button class="btn btn-sm" onclick="exportCSS()" id="btnExportCSS">Export CSS</button>
   <button class="btn btn-sm btn-primary" onclick="exportHTML()" id="btnExportHTML">Export HTML</button>
+  <span class="backend-status off" id="backendStatus">Download only</span>
+</div>
+
+<div class="context-menu" id="inspectContextMenu">
+  <div class="menu-label" id="contextMenuTitle">Selected Element</div>
+  <button onclick="copySelectedDOMSource()" id="menuCopyDOM">Copy DOM Source</button>
+  <button onclick="useSelectedAsFormatSource()" id="menuUseFormat">Use as Text Format Source</button>
 </div>
 
 <div class="main">
@@ -147,7 +203,23 @@
       <!-- File input -->
       <div class="sidebar-section">
         <div class="sidebar-section-title" id="loadFileTitle">Load File</div>
-        <input type="file" accept=".html" id="fileInput" style="width:100%;font-size:12px;color:var(--text2)">
+        <div class="upload-card" id="sidebarUploadCard">
+          <input type="file" accept=".html" id="fileInput">
+          <div class="upload-icon" aria-hidden="true">
+            <svg viewBox="0 0 96 96" width="88" height="88" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 12h30l18 18v46c0 4.418-3.582 8-8 8H24c-4.418 0-8-3.582-8-8V20c0-4.418 3.582-8 8-8Z" fill="#FFF7ED"/>
+              <path d="M54 12v14c0 4.418 3.582 8 8 8h14" fill="#FED7AA"/>
+              <path d="M24 12h30l18 18v46c0 4.418-3.582 8-8 8H24c-4.418 0-8-3.582-8-8V20c0-4.418 3.582-8 8-8Z" stroke="#C2410C" stroke-width="3"/>
+              <path d="M54 12v14c0 4.418 3.582 8 8 8h14" stroke="#C2410C" stroke-width="3" stroke-linejoin="round"/>
+              <rect x="22" y="52" width="52" height="18" rx="9" fill="#C2410C"/>
+              <path d="M35 44h22M35 34h26" stroke="#FDBA74" stroke-width="4" stroke-linecap="round"/>
+              <text x="48" y="65.5" text-anchor="middle" fill="white" font-size="10.5" font-weight="800" font-family="Inter, Arial, sans-serif" letter-spacing=".8">HTML</text>
+            </svg>
+          </div>
+          <div class="upload-card-title" id="sidebarUploadTitle">Drop slides.html here</div>
+          <div class="upload-card-sub" id="sidebarUploadSub">or click to browse a local HTML slide file</div>
+          <div class="upload-card-file empty" id="sidebarUploadFile">No file loaded</div>
+        </div>
       </div>
 
       <!-- Issues -->
@@ -161,6 +233,11 @@
         <div class="sidebar-section-title" id="selectedTitle">Selected Element</div>
         <div class="selection-mode-badge" id="selectionModeBadge" style="display:none">Single</div>
         <div class="selected-info" id="selectedInfo"></div>
+        <div id="structuralWarning" style="display:none"></div>
+        <div class="prop-group" id="constraintSection" style="display:none">
+          <div class="prop-label" id="constraintTitle">Constraint Chain</div>
+          <div id="constraintList"></div>
+        </div>
 
         <!-- Typography -->
         <div class="prop-group">
@@ -236,6 +313,44 @@
           </div>
         </div>
 
+        <div class="prop-group" id="geometryGroup">
+          <div class="prop-label">Geometry</div>
+          <div class="geometry-note" id="geometryNote">Tree Transform: affects the selected node and its descendants.</div>
+          <div class="geometry-grid">
+            <div>
+              <div class="prop-label">X</div>
+              <div class="prop-row">
+                <input type="number" class="prop-input" id="propTranslateX" step="1" onchange="applyGeometryFromInputs()">
+                <span class="prop-unit">px</span>
+              </div>
+            </div>
+            <div>
+              <div class="prop-label">Y</div>
+              <div class="prop-row">
+                <input type="number" class="prop-input" id="propTranslateY" step="1" onchange="applyGeometryFromInputs()">
+                <span class="prop-unit">px</span>
+              </div>
+            </div>
+            <div>
+              <div class="prop-label">Width</div>
+              <div class="prop-row">
+                <input type="number" class="prop-input" id="propGeomWidth" step="1" min="1" onchange="applyGeometryFromInputs()">
+                <span class="prop-unit">px</span>
+              </div>
+            </div>
+            <div>
+              <div class="prop-label">Height</div>
+              <div class="prop-row">
+                <input type="number" class="prop-input" id="propGeomHeight" step="1" min="1" onchange="applyGeometryFromInputs()">
+                <span class="prop-unit">px</span>
+              </div>
+            </div>
+          </div>
+          <div class="group-actions">
+            <button class="btn btn-sm" onclick="resetSelectedGeometry()" id="btnResetGeometry">Reset Geometry</button>
+          </div>
+        </div>
+
         <!-- Text editing -->
         <div class="prop-group" id="textEditGroup" style="display:none">
           <div class="prop-label">Text Content</div>
@@ -254,6 +369,11 @@
       <div class="sidebar-section" id="changesSection" style="display:none">
         <div class="sidebar-section-title" id="changesTitle">Changes <span id="changeCount" style="color:var(--success)">0</span></div>
         <div id="changesList"></div>
+      </div>
+
+      <div class="sidebar-section" id="historySection" style="display:none">
+        <div class="sidebar-section-title" id="historyTitle">History <span id="historyCount" style="color:var(--info)">0</span></div>
+        <div id="historyList"></div>
       </div>
     </div>
   </div>
@@ -288,39 +408,79 @@
   const dbgI18n = {
     en: {
       title: 'Slide Debugger', loadFile: 'Load File', scanIssues: 'Scan Issues',
-      inspect: 'Inspect', clearAll: 'Clear All', exportCSS: 'Export CSS', exportHTML: 'Export HTML',
+      inspect: 'Inspect', formatBrush: 'Format Brush', clearAll: 'Clear All', saveLocal: 'Save Local', exportChanges: 'Export Changes', exportCSS: 'Export CSS', exportHTML: 'Export HTML',
+      exportMode: 'Export', cleanExport: 'Clean', unsafeExport: 'Unsafe',
       dropHint: 'Drop your slides.html here, or click to browse',
       dropSub: 'Supports any single-file HTML presentation',
+      sidebarUploadTitle: 'Drop slides.html here',
+      sidebarUploadSub: 'or click to browse a local HTML slide file',
+      noFileLoaded: 'No file loaded',
       issues: 'Issues', noIssues: 'No issues found!', selectedElement: 'Selected Element',
       groupCandidates: 'Group Candidates', selectionSingle: 'Single', selectionGroup: 'Group',
       editingGroup: 'Editing group', groupCurrent: 'Current group', exitGroup: 'Exit Group Mode',
       useGroup: 'Use This Group', recommended: 'Recommended', matches: 'matches',
       groupNoCandidates: 'No reliable same-type candidates found on this slide yet.',
       currentSlideScope: 'on current slide', noChangesToExport: 'No changes to export',
+      constraintChain: 'Constraint Chain', likelyConstraint: 'Likely Constraint', selectedNode: 'Selected node', ancestorNode: 'Ancestor',
+      cleanExportNote: 'Clean export omits geometry transforms, runtime state, and fragile selectors where possible.',
+      unsafeExportNote: 'Unsafe export keeps fragile geometry/selectors and is not recommended for final source.',
+      structuralWarningTitle: 'Refit this slide', structuralWarningBody: 'This slide already has 3 or more structural tweaks. Stop micro-tuning and go back to pattern selection.',
+      structuralEdits: 'structural edits',
+      history: 'History', restore: 'Restore', currentVersion: 'Current', initialState: 'Initial state', changedProps: 'props changed',
+      backendReady: 'Local save ready', backendOffline: 'Download only', backendNeedsServer: 'Open this page through serve.py to enable local saves',
+      saveLocalDone: 'Saved locally', saveLocalFailed: 'Local save failed',
+      copyDomSource: 'Copy DOM Source', domCopied: 'DOM source copied', domCopyFailed: 'Failed to copy DOM source',
+      useAsFormatSource: 'Use as Text Format Source', formatSourceReady: 'Text format source ready',
+      formatBrushNeedsSelection: 'Select a source element first', formatBrushActive: 'Text brush armed',
+      formatBrushIdle: 'Brush idle', formatBrushApplied: 'Text format brush',
+      geometry: 'Geometry', geometryChanges: 'Geometry', geometryX: 'X', geometryY: 'Y', geometryWidth: 'Width', geometryHeight: 'Height',
+      geometryNote: 'Tree resize: move uses translate, resize uses real width and height on the selected subtree.',
+      resetGeometry: 'Reset Geometry',
       fontSize: 'Font Size', fontWeight: 'Font Weight', lineHeight: 'Line Height', color: 'Color',
       padding: 'Padding', marginBottom: 'Margin Bottom', width: 'Width', maxWidth: 'Max Width', opacity: 'Opacity',
       textContent: 'Text Content', textWarning: 'Contains child elements — editing will replace them',
       changes: 'Changes', singleChanges: 'Single', groupChanges: 'Group', close: 'Close', copyToClipboard: 'Copy to Clipboard', copied: 'Copied!',
       cssOverridesTitle: 'CSS Overrides', modifiedHtmlTitle: 'Modified HTML',
+      omittedUnsafe: 'Omitted from clean export',
       fwOpts: ['400 - Regular','500 - Medium','600 - Semi Bold','700 - Bold','800 - Extra Bold','900 - Black'],
       padT: 'Top', padR: 'Right', padB: 'Bottom', padL: 'Left',
     },
     zh: {
       title: '幻灯片调试器', loadFile: '加载文件', scanIssues: '扫描问题',
-      inspect: '检查', clearAll: '清除所有', exportCSS: '导出 CSS', exportHTML: '导出 HTML',
+      inspect: '检查', formatBrush: '格式刷', clearAll: '清除所有', saveLocal: '本地保存', exportChanges: '导出 Changes', exportCSS: '导出 CSS', exportHTML: '导出 HTML',
+      exportMode: '导出', cleanExport: 'Clean', unsafeExport: 'Unsafe',
       dropHint: '拖拽 slides.html 到此处，或点击浏览',
       dropSub: '支持任何单文件 HTML 演示文稿',
+      sidebarUploadTitle: '拖拽 slides.html 到这里',
+      sidebarUploadSub: '或点击选择本地 HTML 幻灯片文件',
+      noFileLoaded: '尚未加载文件',
       issues: '问题', noIssues: '没有发现问题！', selectedElement: '选中元素',
       groupCandidates: '同类候选组', selectionSingle: '单元素', selectionGroup: '组编辑',
       editingGroup: '正在编辑组', groupCurrent: '当前组', exitGroup: '退出组模式',
       useGroup: '使用该组', recommended: '推荐', matches: '个匹配',
       groupNoCandidates: '当前页没有找到足够可靠的同类候选。',
       currentSlideScope: '当前页', noChangesToExport: '没有可导出的修改',
+      constraintChain: '约束链', likelyConstraint: '主要约束', selectedNode: '当前节点', ancestorNode: '祖先节点',
+      cleanExportNote: 'Clean export 会尽量省略 geometry、运行时状态和脆弱选择器。',
+      unsafeExportNote: 'Unsafe export 会保留脆弱 geometry/选择器，不建议直接回写正式稿。',
+      structuralWarningTitle: '建议重做版式', structuralWarningBody: '这页已经出现 3 次及以上结构性修补。不要继续微调，回到 pattern 阶段重做布局。',
+      structuralEdits: '次结构性修补',
+      history: '历史记录', restore: '恢复到这里', currentVersion: '当前版本', initialState: '初始状态', changedProps: '个属性变更',
+      backendReady: '本地保存已连接', backendOffline: '仅下载模式', backendNeedsServer: '请通过 serve.py 打开此页面以启用本地保存',
+      saveLocalDone: '已保存到本地', saveLocalFailed: '本地保存失败',
+      copyDomSource: '复制 DOM 源码', domCopied: '已复制 DOM 源码', domCopyFailed: '复制 DOM 源码失败',
+      useAsFormatSource: '设为文字格式源', formatSourceReady: '文字格式源已就绪',
+      formatBrushNeedsSelection: '请先选择一个源元素', formatBrushActive: '文字格式刷已激活',
+      formatBrushIdle: '格式刷未激活', formatBrushApplied: '文字格式刷',
+      geometry: '几何变换', geometryChanges: '几何', geometryX: 'X', geometryY: 'Y', geometryWidth: 'Width', geometryHeight: 'Height',
+      geometryNote: '树级尺寸调整：移动使用位移，缩放使用当前子树的真实宽高。',
+      resetGeometry: '重置几何',
       fontSize: '字体大小', fontWeight: '字体粗细', lineHeight: '行高', color: '颜色',
       padding: '内边距', marginBottom: '下外边距', width: '宽度', maxWidth: '最大宽度', opacity: '不透明度',
       textContent: '文本内容', textWarning: '包含子元素 — 编辑将替换子元素内容',
       changes: '修改记录', singleChanges: '单元素', groupChanges: '组规则', close: '关闭', copyToClipboard: '复制到剪贴板', copied: '已复制！',
       cssOverridesTitle: 'CSS 覆盖', modifiedHtmlTitle: '修改后的 HTML',
+      omittedUnsafe: 'Clean 导出已省略',
       fwOpts: ['400 - 常规','500 - 中等','600 - 半粗','700 - 粗体','800 - 特粗','900 - 黑体'],
       padT: '上', padR: '右', padB: '下', padL: '左',
     }
@@ -332,23 +492,39 @@
     document.title = dt('title'); document.getElementById('dbgTitle').textContent = dt('title');
     document.getElementById('btnScan').textContent = dt('scanIssues');
     document.getElementById('btnInspect').textContent = dt('inspect');
+    document.getElementById('btnFormatBrush').textContent = dt('formatBrush');
     document.getElementById('btnClear').textContent = dt('clearAll');
+    document.getElementById('btnSaveLocal').textContent = dt('saveLocal');
+    document.getElementById('btnExportChanges').textContent = dt('exportChanges');
     document.getElementById('btnExportCSS').textContent = dt('exportCSS');
     document.getElementById('btnExportHTML').textContent = dt('exportHTML');
+    document.getElementById('exportModeLabel').textContent = dt('exportMode');
     document.getElementById('loadFileTitle').textContent = dt('loadFile');
+    document.getElementById('sidebarUploadTitle').textContent = dt('sidebarUploadTitle');
+    document.getElementById('sidebarUploadSub').textContent = dt('sidebarUploadSub');
     document.getElementById('issuesTitle').innerHTML = dt('issues')+' <span id="issueCount" style="color:var(--accent)">'+(document.getElementById('issueCount')?.textContent||'0')+'</span>';
     document.getElementById('selectedTitle').textContent = dt('selectedElement');
+    document.getElementById('contextMenuTitle').textContent = dt('selectedElement');
+    document.getElementById('menuCopyDOM').textContent = dt('copyDomSource');
+    document.getElementById('menuUseFormat').textContent = dt('useAsFormatSource');
+    document.querySelector('#exportMode option[value="clean"]').textContent = dt('cleanExport');
+    document.querySelector('#exportMode option[value="unsafe"]').textContent = dt('unsafeExport');
     document.getElementById('groupTitle').textContent = dt('groupCandidates');
     document.getElementById('changesTitle').innerHTML = dt('changes')+' <span id="changeCount" style="color:var(--success)">'+(document.getElementById('changeCount')?.textContent||'0')+'</span>';
+    document.getElementById('historyTitle').innerHTML = dt('history')+' <span id="historyCount" style="color:var(--info)">'+(document.getElementById('historyCount')?.textContent||'0')+'</span>';
     const pl = document.querySelectorAll('.prop-label');
-    ['fontSize','fontWeight','lineHeight','color','padding','marginBottom','width','maxWidth','opacity','textContent'].forEach((k,i)=>{if(pl[i])pl[i].textContent=dt(k);});
+    ['fontSize','fontWeight','lineHeight','color','padding','marginBottom','width','maxWidth','opacity','geometry','geometryX','geometryY','geometryWidth','geometryHeight','textContent'].forEach((k,i)=>{if(pl[i])pl[i].textContent=dt(k);});
     document.getElementById('propPaddingTop').placeholder=dt('padT');
     document.getElementById('propPaddingRight').placeholder=dt('padR');
     document.getElementById('propPaddingBottom').placeholder=dt('padB');
     document.getElementById('propPaddingLeft').placeholder=dt('padL');
+    document.getElementById('geometryNote').textContent = dt('geometryNote');
+    document.getElementById('btnResetGeometry').textContent = dt('resetGeometry');
+    document.getElementById('constraintTitle').textContent = dt('constraintChain');
     const tw=document.getElementById('textWarning');if(tw&&tw.style.display!=='none')tw.textContent=dt('textWarning');
     dt('fwOpts').forEach((t,i)=>{const o=document.getElementById('propFontWeight').querySelectorAll('option')[i];if(o)o.textContent=t;});
     document.querySelectorAll('.drop-zone .hint').forEach((h,i)=>{h.textContent=i===0?dt('dropHint'):dt('dropSub');});
+    updateSidebarFileUI();
     const ni=document.querySelector('#issuesList div[style*="var(--success)"]');if(ni)ni.textContent=dt('noIssues');
     const modalBtns = document.querySelectorAll('#modal .btn-row button');
     if (modalBtns[0]) modalBtns[0].textContent = dt('close');
@@ -356,8 +532,29 @@
     if (document.getElementById('selectionModeBadge').style.display !== 'none') updateSelectionModeBadge();
     renderGroupPanel();
     updateChangesUI();
+    updateBackendUI();
+    updateFormatBrushUI();
+    updateHistoryUI();
+    renderConstraintChain();
+    updateStructuralWarning();
   }
-  document.addEventListener('DOMContentLoaded',()=>applyDbgLang());
+
+  function updateSidebarFileUI() {
+    const fileEl = document.getElementById('sidebarUploadFile');
+    if (!fileEl) return;
+    if (currentFileName) {
+      fileEl.textContent = currentFileName;
+      fileEl.classList.remove('empty');
+    } else {
+      fileEl.textContent = dt('noFileLoaded');
+      fileEl.classList.add('empty');
+    }
+  }
+  document.addEventListener('DOMContentLoaded',()=>{
+    applyDbgLang();
+    updateSidebarFileUI();
+    checkBackendAvailability();
+  });
 
   // ===== State =====
   let originalHTML = '';
@@ -367,26 +564,55 @@
   let activeGroup = null;
   let groupCandidates = [];
   let currentSlideIndex = 0;
+  let currentFileName = '';
   const singleChanges = new Map(); // key: selector -> {selector, props}
   const groupChanges = new Map(); // key: groupId -> {id,label,selectors,props}
+  const geometryChanges = new Map(); // key: selector -> geometry transform
   const originalTexts = new Map(); // key: selector -> original text (for undo)
+  let historyEntries = [];
+  let historyCursor = -1;
+  let lastHistoryKey = '';
+  let lastHistoryAt = 0;
+  let backendAvailable = false;
+  let backendRoot = '';
+  let formatBrushSource = null;
+  let formatBrushArmed = false;
+  let lastContextPayload = null;
   let textDebounce = null;
   let iframeListenerBound = false;
+  const structuralEditCounts = new Map();
+  let cleanExportWarnings = [];
 
   // ===== File Loading =====
   function loadFile(e) {
     const file = e.target.files[0];
     if (!file) return;
+    currentFileName = file.name || 'slides.html';
+    updateSidebarFileUI();
     const reader = new FileReader();
     reader.onload = ev => {
       clearSelectedState();
       clearGroupSelection();
       singleChanges.clear();
       groupChanges.clear();
+      geometryChanges.clear();
       originalTexts.clear();
+      historyEntries = [];
+      historyCursor = -1;
+      lastHistoryKey = '';
+      lastHistoryAt = 0;
+      structuralEditCounts.clear();
+      cleanExportWarnings = [];
+      formatBrushSource = null;
+      formatBrushArmed = false;
+      lastContextPayload = null;
       document.getElementById('changesSection').style.display = 'none';
       document.getElementById('issuesSection').style.display = 'none';
+      document.getElementById('historySection').style.display = 'none';
       updateChangesUI();
+      updateGeometryInputs();
+      updateFormatBrushUI();
+      updateHistoryUI();
       originalHTML = ev.target.result;
       renderPreview();
       document.getElementById('dropZone').classList.add('hidden');
@@ -415,6 +641,7 @@
         setInspectMode(true);
         updateSlideNav();
         renderGroupPanel();
+        pushHistoryEntry(dt('initialState'));
       }, 500);
     };
   }
@@ -439,6 +666,60 @@
     badge.textContent = selectionMode === 'group' ? dt('selectionGroup') : dt('selectionSingle');
   }
 
+  function getExportMode() {
+    return document.getElementById('exportMode')?.value || 'clean';
+  }
+
+  function renderConstraintChain() {
+    const section = document.getElementById('constraintSection');
+    const list = document.getElementById('constraintList');
+    if (!section || !list) return;
+    const constraints = selectedElement?.constraints || [];
+    section.style.display = constraints.length ? 'block' : 'none';
+    if (!constraints.length) {
+      list.innerHTML = '';
+      return;
+    }
+    list.innerHTML = constraints.map(item => `
+      <div class="constraint-card ${item.isLikelyConstraint ? 'blame' : ''}">
+        <div class="constraint-title">
+          <div class="constraint-name">${item.label}</div>
+          <span class="constraint-badge ${item.isLikelyConstraint ? 'blame' : ''}">${item.isLikelyConstraint ? dt('likelyConstraint') : (item.depth === 0 ? dt('selectedNode') : dt('ancestorNode'))}</span>
+        </div>
+        <div class="constraint-meta">
+          display: ${item.display || 'n/a'}<br>
+          ${item.gridTemplateColumns ? `grid: ${item.gridTemplateColumns}<br>` : ''}
+          ${item.flexDirection ? `flex: ${item.flexDirection}<br>` : ''}
+          width: ${item.width || 'auto'}<br>
+          max-width: ${item.maxWidth || 'none'}<br>
+          overflow: ${item.overflow || 'visible'}<br>
+          transform: ${item.transform || 'none'}
+          ${item.reason ? `<br><strong>${item.reason}</strong>` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function updateStructuralWarning() {
+    const warning = document.getElementById('structuralWarning');
+    if (!warning) return;
+    const slideId = selectedElement?.slideId;
+    const count = slideId ? (structuralEditCounts.get(slideId) || 0) : 0;
+    if (!slideId || count < 3) {
+      warning.style.display = 'none';
+      warning.innerHTML = '';
+      return;
+    }
+    warning.style.display = 'block';
+    warning.innerHTML = `<div class="warning-card"><strong>${dt('structuralWarningTitle')}</strong><br>${dt('structuralWarningBody')} (${count} ${dt('structuralEdits')})</div>`;
+  }
+
+  function incrementStructuralEditCount(slideId) {
+    if (!slideId) return;
+    structuralEditCounts.set(slideId, (structuralEditCounts.get(slideId) || 0) + 1);
+    updateStructuralWarning();
+  }
+
   function clearGroupSelection() {
     selectionMode = 'single';
     activeGroup = null;
@@ -451,6 +732,9 @@
     selectedElement = null;
     document.getElementById('selectedSection').style.display = 'none';
     document.getElementById('selectionModeBadge').style.display = 'none';
+    renderConstraintChain();
+    updateStructuralWarning();
+    updateGeometryInputs();
   }
 
   function renderGroupPanel() {
@@ -510,12 +794,242 @@
     updateSelectionModeBadge();
   }
 
+  function getBrushPropsFromComputed(computed) {
+    if (!computed) return {};
+    return {
+      fontSize: computed.fontSize ? computed.fontSize + 'px' : '',
+      fontWeight: computed.fontWeight || '',
+      lineHeight: computed.lineHeight || '',
+      color: computed.color || '',
+      fontFamily: computed.fontFamily || '',
+      fontStyle: computed.fontStyle || '',
+      letterSpacing: computed.letterSpacing || '',
+      textAlign: computed.textAlign || '',
+      textTransform: computed.textTransform || ''
+    };
+  }
+
+  function captureFormatBrushSourceFromSelected() {
+    if (!selectedElement) return false;
+    formatBrushSource = {
+      selector: selectedElement.selector,
+      tag: selectedElement.tag,
+      classes: selectedElement.classes,
+      props: getBrushPropsFromComputed(selectedElement.computed)
+    };
+    return true;
+  }
+
+  function updateFormatBrushUI() {
+    const btn = document.getElementById('btnFormatBrush');
+    if (!btn) return;
+    btn.classList.toggle('active-tool', formatBrushArmed);
+    const sourceLabel = formatBrushSource ? `${formatBrushSource.tag || ''} ${formatBrushSource.classes || ''}`.trim() : '';
+    btn.title = formatBrushArmed
+      ? `${dt('formatBrushActive')}${sourceLabel ? ': ' + sourceLabel : ''}`
+      : (formatBrushSource
+        ? `${dt('formatSourceReady')}${sourceLabel ? ': ' + sourceLabel : ''}`
+        : dt('formatBrushNeedsSelection'));
+  }
+
+  function hideInspectContextMenu() {
+    const menu = document.getElementById('inspectContextMenu');
+    if (menu) menu.classList.remove('show');
+    lastContextPayload = null;
+  }
+
+  function showInspectContextMenu(payload) {
+    const menu = document.getElementById('inspectContextMenu');
+    if (!menu) return;
+    lastContextPayload = payload;
+    const margin = 12;
+    const menuWidth = 220;
+    const approxHeight = 110;
+    const x = Math.min(payload.x || 0, window.innerWidth - menuWidth - margin);
+    const y = Math.min(payload.y || 0, window.innerHeight - approxHeight - margin);
+    menu.style.left = `${Math.max(margin, x)}px`;
+    menu.style.top = `${Math.max(margin, y)}px`;
+    menu.classList.add('show');
+  }
+
+  async function copySelectedDOMSource() {
+    const payload = lastContextPayload;
+    hideInspectContextMenu();
+    if (!payload || !payload.outerHTML) return;
+    try {
+      await navigator.clipboard.writeText(payload.outerHTML);
+      alert(dt('domCopied'));
+    } catch (err) {
+      alert(`${dt('domCopyFailed')}: ${err.message}`);
+    }
+  }
+
+  function useSelectedAsFormatSource() {
+    const payload = lastContextPayload;
+    hideInspectContextMenu();
+    if (!payload || !payload.computed) return;
+    formatBrushSource = {
+      selector: payload.selector,
+      tag: payload.tag,
+      classes: payload.classes,
+      props: getBrushPropsFromComputed(payload.computed)
+    };
+    formatBrushArmed = true;
+    updateFormatBrushUI();
+    alert(dt('formatSourceReady'));
+  }
+
+  function toggleFormatBrush() {
+    if (!formatBrushSource) {
+      if (!captureFormatBrushSourceFromSelected()) {
+        alert(dt('formatBrushNeedsSelection'));
+        return;
+      }
+    }
+    formatBrushArmed = !formatBrushArmed;
+    updateFormatBrushUI();
+  }
+
+  function defaultGeometry() {
+    return {
+      translateX: 0,
+      translateY: 0,
+      width: null,
+      height: null,
+      transformOrigin: 'top left'
+    };
+  }
+
+  function getGeometryForSelector(selector) {
+    return {
+      ...defaultGeometry(),
+      ...(selector && geometryChanges.get(selector) ? geometryChanges.get(selector) : {})
+    };
+  }
+
+  function updateGeometryInputs() {
+    const geom = selectedElement ? getGeometryForSelector(selectedElement.selector) : defaultGeometry();
+    document.getElementById('propTranslateX').value = Number(geom.translateX || 0);
+    document.getElementById('propTranslateY').value = Number(geom.translateY || 0);
+    document.getElementById('propGeomWidth').value = geom.width == null ? '' : Number(geom.width);
+    document.getElementById('propGeomHeight').value = geom.height == null ? '' : Number(geom.height);
+  }
+
+  function normalizeGeometry(geometry) {
+    const next = {
+      translateX: Number(geometry.translateX || 0),
+      translateY: Number(geometry.translateY || 0),
+      width: geometry.width === '' || geometry.width == null ? null : Math.max(1, Number(geometry.width)),
+      height: geometry.height === '' || geometry.height == null ? null : Math.max(1, Number(geometry.height)),
+      transformOrigin: geometry.transformOrigin || 'top left'
+    };
+    if (!Number.isFinite(next.translateX)) next.translateX = 0;
+    if (!Number.isFinite(next.translateY)) next.translateY = 0;
+    if (!Number.isFinite(next.width)) next.width = null;
+    if (!Number.isFinite(next.height)) next.height = null;
+    return next;
+  }
+
+  function isDefaultGeometry(geometry) {
+    return Math.abs(geometry.translateX) < 0.001
+      && Math.abs(geometry.translateY) < 0.001
+      && geometry.width == null
+      && geometry.height == null
+      && (geometry.transformOrigin || 'top left') === 'top left';
+  }
+
+  function setGeometryForSelector(selector, partial, sourceLabel = null) {
+    if (!selector) return;
+    const frame = document.getElementById('previewFrame');
+    const prev = getGeometryForSelector(selector);
+    const merged = normalizeGeometry({
+      ...prev,
+      ...partial
+    });
+    if (isDefaultGeometry(merged)) geometryChanges.delete(selector);
+    else geometryChanges.set(selector, merged);
+    if (selectedElement && selectedElement.selector === selector) {
+      if (prev.width !== merged.width || prev.height !== merged.height) {
+        incrementStructuralEditCount(selectedElement.slideId);
+      }
+    }
+    frame.contentWindow.postMessage({type:'applyGeometryBySelector', selector, geometry: merged}, '*');
+    if (selectedElement && selectedElement.selector === selector) updateGeometryInputs();
+    updateChangesUI();
+    pushHistoryEntry(sourceLabel || `geometry · ${selector}`);
+  }
+
+  function applyGeometryFromInputs() {
+    if (!selectedElement) return;
+    setGeometryForSelector(selectedElement.selector, {
+      translateX: document.getElementById('propTranslateX').value,
+      translateY: document.getElementById('propTranslateY').value,
+      width: document.getElementById('propGeomWidth').value,
+      height: document.getElementById('propGeomHeight').value
+    });
+  }
+
+  function resetSelectedGeometry() {
+    if (!selectedElement) return;
+    setGeometryForSelector(selectedElement.selector, defaultGeometry(), `geometry reset · ${selectedElement.selector}`);
+  }
+
+  function applyBrushToSelector(selector, props) {
+    if (!selector || !props) return;
+    const frame = document.getElementById('previewFrame');
+    if (!singleChanges.has(selector)) {
+      singleChanges.set(selector, { selector, props: {} });
+    }
+    const stored = singleChanges.get(selector);
+    Object.entries(props).forEach(([prop, value]) => {
+      if (value === '') return;
+      stored.props[prop] = value;
+      frame.contentWindow.postMessage({type:'applySinglePropBySelector', selector, prop, value}, '*');
+    });
+    updateChangesUI();
+    pushHistoryEntry(`${dt('formatBrushApplied')} · ${selector}`);
+  }
+
+  function updateBackendUI() {
+    const btn = document.getElementById('btnSaveLocal');
+    const status = document.getElementById('backendStatus');
+    if (!btn || !status) return;
+    btn.disabled = !backendAvailable;
+    btn.title = backendAvailable ? dt('backendReady') : dt('backendNeedsServer');
+    status.textContent = backendAvailable ? dt('backendReady') : dt('backendOffline');
+    status.className = `backend-status ${backendAvailable ? 'ok' : 'off'}`;
+  }
+
+  async function checkBackendAvailability() {
+    backendAvailable = false;
+    backendRoot = '';
+    if (!location.protocol.startsWith('http')) {
+      updateBackendUI();
+      return;
+    }
+    try {
+      const res = await fetch('/api/health', { cache: 'no-store' });
+      if (!res.ok) throw new Error('health check failed');
+      const data = await res.json();
+      backendAvailable = Boolean(data && data.ok && data.save_api);
+      backendRoot = data.root || '';
+    } catch (err) {
+      backendAvailable = false;
+      backendRoot = '';
+    }
+    updateBackendUI();
+  }
+
   function getInspectorScript() {
     return `
       // Inspector script injected into the slides iframe
       let hoverEl = null;
       let selectedEl = null;
       const groupRuleStore = {};
+      const geometryRuleStore = {};
+      let activeGeometryInteraction = null;
+      let pendingMove = null;
+      let suppressSelectionClick = false;
       const overlay = document.createElement('div');
       overlay.id = 'inspector-overlay';
       overlay.style.cssText = 'position:fixed;pointer-events:none;z-index:9998;border:2px solid #D97706;border-radius:3px;transition:all .1s;display:none;background:rgba(217,119,6,.08)';
@@ -526,9 +1040,78 @@
       selectedOverlay.style.cssText = 'position:fixed;pointer-events:none;z-index:9997;border:2px solid #10B981;border-radius:3px;display:none;background:rgba(16,185,129,.06)';
       document.body.appendChild(selectedOverlay);
 
+      const transformBox = document.createElement('div');
+      transformBox.id = 'transform-box';
+      transformBox.style.cssText = 'position:fixed;z-index:9996;border:1.5px dashed #2563EB;background:rgba(37,99,235,.08);display:none;pointer-events:none;box-sizing:border-box';
+      document.body.appendChild(transformBox);
+      ['nw','ne','sw','se'].forEach(dir => {
+        const handle = document.createElement('div');
+        handle.dataset.geomHandle = dir;
+        handle.style.cssText = 'position:absolute;width:12px;height:12px;border-radius:999px;background:#2563EB;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.18);pointer-events:auto';
+        if (dir === 'nw') handle.style.cssText += ';left:-7px;top:-7px;cursor:nwse-resize';
+        if (dir === 'ne') handle.style.cssText += ';right:-7px;top:-7px;cursor:nesw-resize';
+        if (dir === 'sw') handle.style.cssText += ';left:-7px;bottom:-7px;cursor:nesw-resize';
+        if (dir === 'se') handle.style.cssText += ';right:-7px;bottom:-7px;cursor:nwse-resize';
+        transformBox.appendChild(handle);
+      });
+
       const groupStyleTag = document.createElement('style');
       groupStyleTag.id = 'debugger-group-overrides';
       document.head.appendChild(groupStyleTag);
+      const geometryStyleTag = document.createElement('style');
+      geometryStyleTag.id = 'debugger-geometry-overrides';
+      document.head.appendChild(geometryStyleTag);
+
+      function defaultGeometry() {
+        return { translateX: 0, translateY: 0, width: null, height: null, transformOrigin: 'top left' };
+      }
+
+      function normalizeGeometry(geometry) {
+        const next = {
+          translateX: Number(geometry.translateX || 0),
+          translateY: Number(geometry.translateY || 0),
+          width: geometry.width === '' || geometry.width == null ? null : Math.max(1, Number(geometry.width)),
+          height: geometry.height === '' || geometry.height == null ? null : Math.max(1, Number(geometry.height)),
+          transformOrigin: geometry.transformOrigin || 'top left'
+        };
+        if (!Number.isFinite(next.translateX)) next.translateX = 0;
+        if (!Number.isFinite(next.translateY)) next.translateY = 0;
+        if (!Number.isFinite(next.width)) next.width = null;
+        if (!Number.isFinite(next.height)) next.height = null;
+        return next;
+      }
+
+      function getGeometry(selector) {
+        return normalizeGeometry({
+          ...defaultGeometry(),
+          ...(selector && geometryRuleStore[selector] ? geometryRuleStore[selector] : {})
+        });
+      }
+
+      function isDefaultGeometry(geometry) {
+        return Math.abs(geometry.translateX) < 0.001
+          && Math.abs(geometry.translateY) < 0.001
+          && geometry.width == null
+          && geometry.height == null
+          && (geometry.transformOrigin || 'top left') === 'top left';
+      }
+
+      function renderGeometryStyles() {
+        let css = '';
+        Object.entries(geometryRuleStore).forEach(([selector, geometry]) => {
+          const normalized = normalizeGeometry(geometry);
+          if (isDefaultGeometry(normalized)) return;
+          css += '\\n' + selector + ' {\\n';
+          if (Math.abs(normalized.translateX) >= 0.001 || Math.abs(normalized.translateY) >= 0.001) {
+            css += '  transform-origin: ' + (normalized.transformOrigin || 'top left') + ';\\n';
+            css += '  transform: translate(' + normalized.translateX + 'px, ' + normalized.translateY + 'px);\\n';
+          }
+          if (normalized.width != null) css += '  width: ' + normalized.width + 'px;\\n';
+          if (normalized.height != null) css += '  height: ' + normalized.height + 'px;\\n';
+          css += '}\\n';
+        });
+        geometryStyleTag.textContent = css;
+      }
 
       function getRect(el) {
         const r = el.getBoundingClientRect();
@@ -544,9 +1127,27 @@
         ov.style.display = 'block';
       }
 
+      function updateTransformBox() {
+        if (!window.__inspectMode || !selectedEl) {
+          transformBox.style.display = 'none';
+          return;
+        }
+        const r = getRect(selectedEl);
+        if (r.width < 4 || r.height < 4) {
+          transformBox.style.display = 'none';
+          return;
+        }
+        transformBox.style.left = r.left + 'px';
+        transformBox.style.top = r.top + 'px';
+        transformBox.style.width = r.width + 'px';
+        transformBox.style.height = r.height + 'px';
+        transformBox.style.display = 'block';
+      }
+
       function shouldInspect(el) {
-        if (!el || el === document.body || el === document.documentElement || el === overlay || el === selectedOverlay) return false;
-        if (el.id === 'inspector-overlay' || el.id === 'selected-overlay') return false;
+        if (!el || el === document.body || el === document.documentElement || el === overlay || el === selectedOverlay || el === transformBox) return false;
+        if (el.id === 'inspector-overlay' || el.id === 'selected-overlay' || el.id === 'transform-box') return false;
+        if (el.dataset && el.dataset.geomHandle) return false;
         const tag = el.tagName;
         if (tag === 'SCRIPT' || tag === 'STYLE') return false;
         return true;
@@ -576,6 +1177,58 @@
       }
 
       window.addEventListener('mousemove', e => {
+        if (activeGeometryInteraction) {
+          e.preventDefault();
+          const deltaX = e.clientX - activeGeometryInteraction.startX;
+          const deltaY = e.clientY - activeGeometryInteraction.startY;
+          let nextGeometry = { ...activeGeometryInteraction.startGeometry };
+          if (activeGeometryInteraction.type === 'move') {
+            nextGeometry.translateX = activeGeometryInteraction.startGeometry.translateX + deltaX;
+            nextGeometry.translateY = activeGeometryInteraction.startGeometry.translateY + deltaY;
+          } else if (activeGeometryInteraction.type === 'resize') {
+            let nextWidth = activeGeometryInteraction.startGeometry.width ?? activeGeometryInteraction.baseWidth;
+            let nextHeight = activeGeometryInteraction.startGeometry.height ?? activeGeometryInteraction.baseHeight;
+            if (activeGeometryInteraction.dir.includes('e')) {
+              nextWidth = Math.max(12, activeGeometryInteraction.baseWidth + deltaX);
+            } else if (activeGeometryInteraction.dir.includes('w')) {
+              nextWidth = Math.max(12, activeGeometryInteraction.baseWidth - deltaX);
+              nextGeometry.translateX = activeGeometryInteraction.startGeometry.translateX
+                + (activeGeometryInteraction.baseWidth - nextWidth);
+            }
+            if (activeGeometryInteraction.dir.includes('s')) {
+              nextHeight = Math.max(12, activeGeometryInteraction.baseHeight + deltaY);
+            } else if (activeGeometryInteraction.dir.includes('n')) {
+              nextHeight = Math.max(12, activeGeometryInteraction.baseHeight - deltaY);
+              nextGeometry.translateY = activeGeometryInteraction.startGeometry.translateY
+                + (activeGeometryInteraction.baseHeight - nextHeight);
+            }
+            nextGeometry.width = nextWidth;
+            nextGeometry.height = nextHeight;
+          }
+          nextGeometry = normalizeGeometry(nextGeometry);
+          geometryRuleStore[activeGeometryInteraction.selector] = nextGeometry;
+          renderGeometryStyles();
+          showOverlay(selectedOverlay, selectedEl);
+          updateTransformBox();
+          window.parent.postMessage({type:'geometryChanged', selector:activeGeometryInteraction.selector, geometry:nextGeometry}, '*');
+          suppressSelectionClick = true;
+          return;
+        }
+        if (pendingMove) {
+          const dx = e.clientX - pendingMove.startX;
+          const dy = e.clientY - pendingMove.startY;
+          if (Math.abs(dx) > 3 || Math.abs(dy) > 3) {
+            activeGeometryInteraction = {
+              type: 'move',
+              selector: pendingMove.selector,
+              startX: pendingMove.startX,
+              startY: pendingMove.startY,
+              startGeometry: pendingMove.startGeometry
+            };
+            pendingMove = null;
+            suppressSelectionClick = true;
+          }
+        }
         if (!window.__inspectMode) { overlay.style.display='none'; return; }
         const el = document.elementFromPoint(e.clientX, e.clientY);
         if (el && shouldInspect(el) && el !== hoverEl) {
@@ -585,6 +1238,12 @@
       });
 
       window.addEventListener('click', e => {
+        if (suppressSelectionClick) {
+          suppressSelectionClick = false;
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
         if (!window.__inspectMode) return;
         e.preventDefault();
         e.stopPropagation();
@@ -592,7 +1251,70 @@
         if (el && shouldInspect(el)) {
           selectedEl = el;
           showOverlay(selectedOverlay, el);
-          window.parent.postMessage({type:'select', selector:getSelector(el), tag:el.tagName, classes:el.className, computed:getComputed(el), interaction:'single'}, '*');
+          updateTransformBox();
+          window.parent.postMessage({type:'select', selector:getSelector(el), tag:el.tagName, classes:el.className, computed:getComputed(el), interaction:'single', slideId:getCurrentSlideRoot().id || '', constraints:getConstraintChain(el)}, '*');
+        }
+      }, true);
+
+      window.addEventListener('mousedown', e => {
+        if (!window.__inspectMode || e.button !== 0 || !selectedEl) return;
+        const handle = e.target.closest('[data-geom-handle]');
+        if (handle) {
+          e.preventDefault();
+          e.stopPropagation();
+          const selector = getSelector(selectedEl);
+          const startGeometry = getGeometry(selector);
+          const rect = selectedEl.getBoundingClientRect();
+          activeGeometryInteraction = {
+            type: 'resize',
+            dir: handle.dataset.geomHandle,
+            selector,
+            startX: e.clientX,
+            startY: e.clientY,
+            startGeometry,
+            baseWidth: Math.max(1, startGeometry.width || rect.width),
+            baseHeight: Math.max(1, startGeometry.height || rect.height)
+          };
+          suppressSelectionClick = true;
+          return;
+        }
+        const rect = selectedEl.getBoundingClientRect();
+        if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+          pendingMove = {
+            selector: getSelector(selectedEl),
+            startX: e.clientX,
+            startY: e.clientY,
+            startGeometry: getGeometry(getSelector(selectedEl))
+          };
+        }
+      }, true);
+
+      window.addEventListener('mouseup', () => {
+        pendingMove = null;
+        activeGeometryInteraction = null;
+      }, true);
+
+      window.addEventListener('contextmenu', e => {
+        if (!window.__inspectMode) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const el = document.elementFromPoint(e.clientX, e.clientY);
+        if (el && shouldInspect(el)) {
+          selectedEl = el;
+          showOverlay(selectedOverlay, el);
+          updateTransformBox();
+          window.parent.postMessage({
+            type:'inspectContextMenu',
+            selector:getSelector(el),
+            tag:el.tagName,
+            classes:el.className,
+            computed:getComputed(el),
+            slideId:getCurrentSlideRoot().id || '',
+            constraints:getConstraintChain(el),
+            outerHTML:el.outerHTML,
+            x:e.clientX,
+            y:e.clientY
+          }, '*');
         }
       }, true);
 
@@ -604,7 +1326,8 @@
         if (el && shouldInspect(el)) {
           selectedEl = el;
           showOverlay(selectedOverlay, el);
-          window.parent.postMessage({type:'select', selector:getSelector(el), tag:el.tagName, classes:el.className, computed:getComputed(el), interaction:'double'}, '*');
+          updateTransformBox();
+          window.parent.postMessage({type:'select', selector:getSelector(el), tag:el.tagName, classes:el.className, computed:getComputed(el), interaction:'double', slideId:getCurrentSlideRoot().id || '', constraints:getConstraintChain(el)}, '*');
         }
       }, true);
 
@@ -630,6 +1353,11 @@
           fontWeight: s.fontWeight,
           lineHeight: parseFloat(s.lineHeight) / parseInt(s.fontSize) || s.lineHeight,
           color: s.color,
+          fontFamily: s.fontFamily,
+          fontStyle: s.fontStyle,
+          letterSpacing: s.letterSpacing,
+          textAlign: s.textAlign,
+          textTransform: s.textTransform,
           paddingTop: parseInt(s.paddingTop),
           paddingRight: parseInt(s.paddingRight),
           paddingBottom: parseInt(s.paddingBottom),
@@ -643,6 +1371,74 @@
           textContent: el.textContent || '',
           childElementCount: el.childElementCount
         };
+      }
+
+      function cleanToken(token) {
+        return token && !/^(active|selected|current|hover|focus|disabled)$/i.test(token)
+          && !/^(is-|has-|state-|js-|idx-|index-|slide-?\\d+)/i.test(token);
+      }
+
+      function getNodeLabel(el) {
+        if (!el) return '(unknown)';
+        const tokens = (typeof el.className === 'string' ? el.className.split(/\\s+/).filter(Boolean).filter(cleanToken) : []).slice(0, 2);
+        const suffix = el.id ? '#' + el.id : (tokens.length ? '.' + tokens.join('.') : '');
+        return el.tagName.toLowerCase() + suffix;
+      }
+
+      function getConstraintChain(el) {
+        const chain = [];
+        const slideRoot = getCurrentSlideRoot();
+        let current = el;
+        let depth = 0;
+        let blamed = false;
+        while (current && current.nodeType === 1) {
+          const s = getComputedStyle(current);
+          const display = s.display;
+          const gridTemplateColumns = s.gridTemplateColumns && s.gridTemplateColumns !== 'none' ? s.gridTemplateColumns : '';
+          const flexDirection = display === 'flex' || display === 'inline-flex' ? s.flexDirection : '';
+          const width = s.width;
+          const maxWidth = s.maxWidth;
+          const overflow = s.overflow;
+          const transform = s.transform;
+          let reason = '';
+          const likely = !blamed && (
+            maxWidth !== 'none'
+            || overflow === 'hidden'
+            || overflow === 'clip'
+            || transform !== 'none'
+            || (display.includes('grid') && gridTemplateColumns)
+            || ((display === 'flex' || display === 'inline-flex') && (width !== 'auto' || maxWidth !== 'none'))
+          );
+          if (likely) {
+            blamed = true;
+            if (maxWidth !== 'none') reason = 'max-width is limiting available width';
+            else if (overflow === 'hidden' || overflow === 'clip') reason = 'overflow is clipping descendant width';
+            else if (transform !== 'none') reason = 'transform is affecting visual width';
+            else if (display.includes('grid') && gridTemplateColumns) reason = 'grid track sizing is constraining the element';
+            else if (display === 'flex' || display === 'inline-flex') reason = 'flex sizing is constraining the element';
+          }
+          chain.push({
+            label: getNodeLabel(current),
+            depth,
+            display,
+            gridTemplateColumns,
+            flexDirection,
+            width,
+            maxWidth,
+            overflow,
+            transform,
+            isLikelyConstraint: likely,
+            reason
+          });
+          if (current === slideRoot) break;
+          current = current.parentElement;
+          depth += 1;
+        }
+        if (!chain.some(item => item.isLikelyConstraint) && chain.length) {
+          chain[0].isLikelyConstraint = true;
+          chain[0].reason = 'No stronger ancestor constraint found; start by checking the selected node itself.';
+        }
+        return chain.slice(0, 5);
       }
 
       function markElementModified(el) {
@@ -811,20 +1607,32 @@
         if (e.data.type === 'applyProp' && selectedEl) {
           applyInlinePropToElement(selectedEl, e.data.prop, e.data.value);
           showOverlay(selectedOverlay, selectedEl);
+          updateTransformBox();
           window.parent.postMessage({type:'changeApplied', mode:'single', selector:getSelector(selectedEl), prop:e.data.prop, value:e.data.value}, '*');
         }
         if (e.data.type === 'applyText' && selectedEl) {
           applyTextToElement(selectedEl, e.data.value);
           showOverlay(selectedOverlay, selectedEl);
+          updateTransformBox();
           window.parent.postMessage({type:'changeApplied', mode:'single', selector:getSelector(selectedEl), prop:'textContent', value:e.data.value}, '*');
         }
         if (e.data.type === 'applySinglePropBySelector') {
           const el = document.querySelector(e.data.selector);
           applyInlinePropToElement(el, e.data.prop, e.data.value);
+          if (el === selectedEl) { showOverlay(selectedOverlay, selectedEl); updateTransformBox(); }
         }
         if (e.data.type === 'applySingleTextBySelector') {
           const el = document.querySelector(e.data.selector);
           applyTextToElement(el, e.data.value);
+          if (el === selectedEl) { showOverlay(selectedOverlay, selectedEl); updateTransformBox(); }
+        }
+        if (e.data.type === 'applyGeometryBySelector') {
+          geometryRuleStore[e.data.selector] = normalizeGeometry(e.data.geometry || {});
+          renderGeometryStyles();
+          if (selectedEl && getSelector(selectedEl) === e.data.selector) {
+            showOverlay(selectedOverlay, selectedEl);
+            updateTransformBox();
+          }
         }
         if (e.data.type === 'applyGroupProp') {
           if (!groupRuleStore[e.data.groupId]) {
@@ -833,6 +1641,7 @@
           groupRuleStore[e.data.groupId].selectors = e.data.selectors.slice();
           groupRuleStore[e.data.groupId].props[e.data.prop] = e.data.value;
           renderGroupStyles();
+          if (selectedEl) { showOverlay(selectedOverlay, selectedEl); updateTransformBox(); }
         }
         if (e.data.type === 'analyzeGroup') {
           const target = document.querySelector(e.data.selector) || selectedEl;
@@ -850,27 +1659,36 @@
           if (el) {
             selectedEl = el;
             showOverlay(selectedOverlay, el);
+            updateTransformBox();
             el.scrollIntoView({behavior:'smooth', block:'center'});
           }
         }
         if (e.data.type === 'setInspect') {
           window.__inspectMode = e.data.enabled;
-          if (!e.data.enabled) { overlay.style.display='none'; }
+          if (!e.data.enabled) { overlay.style.display='none'; transformBox.style.display='none'; }
+          else if (selectedEl) updateTransformBox();
         }
         if (e.data.type === 'clearGroupChanges') {
           if (e.data.groupId) delete groupRuleStore[e.data.groupId];
           else Object.keys(groupRuleStore).forEach(key => delete groupRuleStore[key]);
           renderGroupStyles();
+          if (selectedEl) { showOverlay(selectedOverlay, selectedEl); updateTransformBox(); }
         }
         if (e.data.type === 'clearAll') {
           restoreModifiedElements();
           Object.keys(groupRuleStore).forEach(key => delete groupRuleStore[key]);
+          Object.keys(geometryRuleStore).forEach(key => delete geometryRuleStore[key]);
           renderGroupStyles();
+          renderGeometryStyles();
           selectedOverlay.style.display = 'none';
+          transformBox.style.display = 'none';
           selectedEl = null;
           window.parent.postMessage({type:'changesCleared'}, '*');
         }
         if (e.data.type === 'navSlide') {
+          selectedEl = null;
+          selectedOverlay.style.display = 'none';
+          transformBox.style.display = 'none';
           const dir = e.data.dir;
           if (typeof changeSlide === 'function') changeSlide(dir);
           else if (typeof goToSlide === 'function') {
@@ -936,6 +1754,8 @@
 
       // Expose for nav
       window.__inspectMode = false;
+      window.addEventListener('resize', () => { if (selectedEl) { showOverlay(selectedOverlay, selectedEl); updateTransformBox(); } });
+      window.addEventListener('scroll', () => { if (selectedEl) { showOverlay(selectedOverlay, selectedEl); updateTransformBox(); } }, true);
     `;
   }
 
@@ -951,11 +1771,19 @@
     if (!d || !d.type) return;
 
     if (d.type === 'select') {
-      selectElement(d.selector, d.tag, d.classes, d.computed);
+      hideInspectContextMenu();
+      selectElement(d.selector, d.tag, d.classes, d.computed, d);
+      if (formatBrushArmed && formatBrushSource && d.selector !== formatBrushSource.selector) {
+        applyBrushToSelector(d.selector, formatBrushSource.props);
+      }
       if (d.interaction === 'double') {
         const frame = document.getElementById('previewFrame');
         frame.contentWindow.postMessage({type:'analyzeGroup', selector:d.selector}, '*');
       }
+    }
+    if (d.type === 'inspectContextMenu') {
+      selectElement(d.selector, d.tag, d.classes, d.computed, d);
+      showInspectContextMenu(d);
     }
     if (d.type === 'groupCandidates') {
       groupCandidates = d.candidates || [];
@@ -964,6 +1792,9 @@
     if (d.type === 'changeApplied') {
       recordSingleChange(d.selector, d.prop, d.value);
     }
+    if (d.type === 'geometryChanged') {
+      setGeometryForSelector(d.selector, d.geometry, `geometry · ${d.selector}`);
+    }
     if (d.type === 'issues') {
       showIssues(d.issues);
     }
@@ -971,6 +1802,7 @@
       updateChangesUI();
     }
     if (d.type === 'slideNav') {
+      hideInspectContextMenu();
       clearSelectedState();
       clearGroupSelection();
       document.getElementById('slideNum').textContent = d.current + ' / ' + d.total;
@@ -979,12 +1811,14 @@
   }
 
   // ===== Select Element =====
-  function selectElement(selector, tag, classes, computed) {
+  function selectElement(selector, tag, classes, computed, meta = {}) {
     clearGroupSelection();
-    selectedElement = { selector, tag, classes, computed };
+    selectedElement = { selector, tag, classes, computed, slideId: meta.slideId || '', constraints: meta.constraints || [] };
     const sec = document.getElementById('selectedSection');
     sec.style.display = 'block';
     updateSelectionModeBadge();
+    renderConstraintChain();
+    updateStructuralWarning();
 
     // Show element info
     const info = document.getElementById('selectedInfo');
@@ -1011,6 +1845,7 @@
     document.getElementById('propMaxWidth').value = computed.maxWidth === 'none' ? '' : computed.maxWidth;
     document.getElementById('propOpacity').value = parseFloat(computed.opacity);
     document.getElementById('propOpacityVal').textContent = computed.opacity;
+    updateGeometryInputs();
 
     // Text editing
     const hasText = computed.textContent && computed.textContent.trim().length > 0;
@@ -1028,6 +1863,7 @@
     if (!originalTexts.has(selector)) {
       originalTexts.set(selector, computed.textContent || '');
     }
+    updateFormatBrushUI();
   }
 
   function rgbToHex(rgb) {
@@ -1040,6 +1876,7 @@
   function applyProp(prop, value) {
     if (!selectedElement) return;
     const frame = document.getElementById('previewFrame');
+    const isStructural = ['width','maxWidth','padding'].includes(prop);
 
     // Sync slider/input
     if (prop === 'fontSize') {
@@ -1061,11 +1898,13 @@
     }
 
     if (selectionMode === 'group' && activeGroup) {
+      if (isStructural) incrementStructuralEditCount(selectedElement.slideId);
       recordGroupChange(activeGroup, prop, value);
       frame.contentWindow.postMessage({type:'applyGroupProp', groupId:activeGroup.id, selectors:activeGroup.selectors, prop, value}, '*');
       return;
     }
 
+    if (isStructural) incrementStructuralEditCount(selectedElement.slideId);
     frame.contentWindow.postMessage({type:'applyProp', prop, value}, '*');
   }
 
@@ -1096,6 +1935,7 @@
     }
     singleChanges.get(selector).props[prop] = value;
     updateChangesUI();
+    pushHistoryEntry(`${selector} · ${prop}`);
   }
 
   function recordGroupChange(group, prop, value) {
@@ -1107,6 +1947,146 @@
     stored.selectors = group.selectors.slice();
     stored.props[prop] = value;
     updateChangesUI();
+    pushHistoryEntry(`${group.label} · ${prop}`);
+  }
+
+  function serializeSingleChanges() {
+    return Array.from(singleChanges.values()).map(change => ({
+      selector: change.selector,
+      props: { ...change.props }
+    }));
+  }
+
+  function serializeGroupChanges() {
+    return Array.from(groupChanges.values()).map(change => ({
+      id: change.id,
+      label: change.label,
+      selectors: change.selectors.slice(),
+      props: { ...change.props }
+    }));
+  }
+
+  function captureHistoryState(label) {
+    return {
+      id: `rev-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      label,
+      createdAt: new Date().toISOString(),
+      singleChanges: serializeSingleChanges(),
+      groupChanges: serializeGroupChanges(),
+      geometryChanges: Array.from(geometryChanges.entries()).map(([selector, geometry]) => ({
+        selector,
+        geometry: { ...geometry }
+      }))
+    };
+  }
+
+  function sameHistoryState(a, b) {
+    if (!a || !b) return false;
+    return JSON.stringify({
+      singleChanges: a.singleChanges,
+      groupChanges: a.groupChanges,
+      geometryChanges: a.geometryChanges
+    }) === JSON.stringify({
+      singleChanges: b.singleChanges,
+      groupChanges: b.groupChanges,
+      geometryChanges: b.geometryChanges
+    });
+  }
+
+  function pushHistoryEntry(label) {
+    const now = Date.now();
+    const entry = captureHistoryState(label);
+    const current = historyEntries[historyCursor];
+    if (current && sameHistoryState(current, entry)) return;
+    const squashable = historyCursor >= 0 && lastHistoryKey === label && (now - lastHistoryAt) < 800;
+    if (squashable) {
+      historyEntries[historyCursor] = entry;
+      lastHistoryAt = now;
+      updateHistoryUI();
+      return;
+    }
+    historyEntries = historyEntries.slice(0, historyCursor + 1);
+    historyEntries.push(entry);
+    historyCursor = historyEntries.length - 1;
+    lastHistoryKey = label;
+    lastHistoryAt = now;
+    updateHistoryUI();
+  }
+
+  function applySnapshotEntry(entry) {
+    singleChanges.clear();
+    groupChanges.clear();
+    geometryChanges.clear();
+    (entry.singleChanges || []).forEach(change => {
+      singleChanges.set(change.selector, {
+        selector: change.selector,
+        props: { ...(change.props || {}) }
+      });
+    });
+    (entry.groupChanges || []).forEach(change => {
+      groupChanges.set(change.id, {
+        id: change.id,
+        label: change.label,
+        selectors: (change.selectors || []).slice(),
+        props: { ...(change.props || {}) }
+      });
+    });
+    (entry.geometryChanges || []).forEach(change => {
+      geometryChanges.set(change.selector, normalizeGeometry(change.geometry || {}));
+    });
+    clearSelectedState();
+    clearGroupSelection();
+    replayAllChanges();
+    updateChangesUI();
+    updateGeometryInputs();
+    updateHistoryUI();
+  }
+
+  function restoreHistoryEntry(entryId) {
+    const index = historyEntries.findIndex(entry => entry.id === entryId);
+    if (index === -1) return;
+    historyCursor = index;
+    applySnapshotEntry(historyEntries[index]);
+  }
+
+  function updateHistoryUI() {
+    const sec = document.getElementById('historySection');
+    const list = document.getElementById('historyList');
+    const count = document.getElementById('historyCount');
+
+    count.textContent = historyEntries.length;
+    sec.style.display = historyEntries.length > 0 ? 'block' : 'none';
+    if (historyEntries.length === 0) {
+      list.innerHTML = '';
+      return;
+    }
+
+    list.innerHTML = historyEntries.map((entry, index) => {
+      const isCurrent = index === historyCursor;
+      const stamp = new Date(entry.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const changeTotal = (entry.singleChanges || []).reduce((sum, item) => sum + Object.keys(item.props || {}).length, 0)
+        + (entry.groupChanges || []).reduce((sum, item) => sum + Object.keys(item.props || {}).length, 0)
+        + (entry.geometryChanges || []).reduce((sum, item) => {
+          const geometry = item.geometry || {};
+          if (Math.abs(geometry.translateX || 0) >= 0.001) sum += 1;
+          if (Math.abs(geometry.translateY || 0) >= 0.001) sum += 1;
+          if (geometry.width != null) sum += 1;
+          if (geometry.height != null) sum += 1;
+          return sum;
+        }, 0);
+      return `
+        <div class="history-item ${isCurrent ? 'active' : ''}">
+          <div class="top">
+            <div class="name">${entry.label}</div>
+            <div class="badge ${isCurrent ? 'recommended' : ''}">${isCurrent ? dt('currentVersion') : stamp}</div>
+          </div>
+          <div class="meta">${changeTotal} ${dt('changedProps')}</div>
+          <div class="group-actions">
+            <button class="btn btn-sm ${isCurrent ? '' : 'btn-primary'}" onclick="restoreHistoryEntry('${entry.id}')" ${isCurrent ? 'disabled' : ''}>${isCurrent ? dt('currentVersion') : dt('restore')}</button>
+          </div>
+        </div>
+      `;
+    }).reverse().join('');
   }
 
   function replayAllChanges() {
@@ -1114,6 +2094,9 @@
     if (!frame.contentWindow) return;
     frame.contentWindow.postMessage({type:'clearAll'}, '*');
     setTimeout(() => {
+      geometryChanges.forEach((geometry, selector) => {
+        frame.contentWindow.postMessage({type:'applyGeometryBySelector', selector, geometry}, '*');
+      });
       groupChanges.forEach(group => {
         Object.entries(group.props).forEach(([prop, value]) => {
           frame.contentWindow.postMessage({type:'applyGroupProp', groupId:group.id, selectors:group.selectors, prop, value}, '*');
@@ -1139,6 +2122,12 @@
     let totalProps = 0;
     singleChanges.forEach(c => totalProps += Object.keys(c.props).length);
     groupChanges.forEach(c => totalProps += Object.keys(c.props).length);
+    geometryChanges.forEach((geometry) => {
+      if (Math.abs(geometry.translateX || 0) >= 0.001) totalProps += 1;
+      if (Math.abs(geometry.translateY || 0) >= 0.001) totalProps += 1;
+      if (geometry.width != null) totalProps += 1;
+      if (geometry.height != null) totalProps += 1;
+    });
     count.textContent = totalProps;
     sec.style.display = totalProps > 0 ? 'block' : 'none';
 
@@ -1158,6 +2147,18 @@
         html += `<div class="change-item"><span class="change-kind group">${dt('groupChanges')}</span><span class="sel" title="${group.label}">${shortLabel}</span><span class="prop">${prop}</span>=<span class="val">${displayVal}</span><span class="remove" data-kind="group" data-sel="${group.id}" onclick="removeChange(this.dataset.kind,this.dataset.sel)">&#10005;</span></div>`;
       });
     });
+    geometryChanges.forEach((geometry, selector) => {
+      const shortSel = selector.length > 30 ? '...' + selector.slice(-27) : selector;
+      const escapedSel = encodeURIComponent(selector);
+      const entries = [];
+      if (Math.abs(geometry.translateX || 0) >= 0.001) entries.push(['translateX', `${geometry.translateX}px`]);
+      if (Math.abs(geometry.translateY || 0) >= 0.001) entries.push(['translateY', `${geometry.translateY}px`]);
+      if (geometry.width != null) entries.push(['width', `${geometry.width}px`]);
+      if (geometry.height != null) entries.push(['height', `${geometry.height}px`]);
+      entries.forEach(([prop, val]) => {
+        html += `<div class="change-item"><span class="change-kind geometry">${dt('geometryChanges')}</span><span class="sel" title="${selector}">${shortSel}</span><span class="prop">${prop}</span>=<span class="val">${val}</span><span class="remove" data-kind="geometry" data-sel="${escapedSel}" data-prop="${prop}" onclick="removeChange(this.dataset.kind,this.dataset.sel,this.dataset.prop)">&#10005;</span></div>`;
+      });
+    });
     list.innerHTML = html;
   }
 
@@ -1173,18 +2174,33 @@
       const frame = document.getElementById('previewFrame');
       frame.contentWindow.postMessage({type:'clearGroupChanges', groupId: target}, '*');
       if (activeGroup && activeGroup.id === target) clearGroupSelection();
+    } else if (kind === 'geometry') {
+      const selector = decodeURIComponent(target);
+      const next = normalizeGeometry({
+        ...getGeometryForSelector(selector),
+        [prop]: (prop === 'width' || prop === 'height') ? null : 0
+      });
+      if (isDefaultGeometry(next)) geometryChanges.delete(selector);
+      else geometryChanges.set(selector, next);
+      if (selectedElement && selectedElement.selector === selector) updateGeometryInputs();
     }
     replayAllChanges();
     updateChangesUI();
+    pushHistoryEntry(`remove ${prop || target}`);
   }
 
   function clearChanges() {
     singleChanges.clear();
     groupChanges.clear();
+    geometryChanges.clear();
+    structuralEditCounts.clear();
+    cleanExportWarnings = [];
     clearGroupSelection();
     const frame = document.getElementById('previewFrame');
     frame.contentWindow.postMessage({type:'clearAll'}, '*');
     updateChangesUI();
+    updateGeometryInputs();
+    pushHistoryEntry('clear all');
   }
 
   // ===== Issues Scanner =====
@@ -1252,55 +2268,457 @@
   }
 
   // ===== Export =====
-  function generateCSS() {
-    let css = '/* Slide Debugger - CSS Overrides */\n';
-    singleChanges.forEach((c, sel) => {
-      const styleProps = Object.entries(c.props).filter(([p]) => p !== 'textContent');
-      if (styleProps.length === 0) return;
-      css += `\n${sel} {\n`;
-      styleProps.forEach(([prop, val]) => {
-        css += `  ${prop.replace(/([A-Z])/g, '-$1').toLowerCase()}: ${val};\n`;
-      });
-      css += '}\n';
+  function getFrameDocument() {
+    return document.getElementById('previewFrame')?.contentDocument || null;
+  }
+
+  function cssEscapeCompat(value) {
+    const input = String(value ?? '');
+    if (typeof CSS !== 'undefined' && CSS.escape) return CSS.escape(input);
+    return input.replace(/(^-?\d)|[^a-zA-Z0-9_-]/g, match => {
+      if (/^-?\d$/.test(match)) return `\\3${match} `;
+      return '\\' + match;
     });
-    groupChanges.forEach(group => {
-      const styleProps = Object.entries(group.props || {});
-      if (styleProps.length === 0 || !group.selectors || group.selectors.length === 0) return;
-      css += `\n/* Group: ${group.label} */\n`;
-      css += `${group.selectors.join(',\n')} {\n`;
-      styleProps.forEach(([prop, val]) => {
-        css += `  ${prop.replace(/([A-Z])/g, '-$1').toLowerCase()}: ${val};\n`;
-      });
-      css += '}\n';
+  }
+
+  function getStableClassTokensFromName(className) {
+    return String(className || '')
+      .split(/\s+/)
+      .filter(Boolean)
+      .filter(token => {
+        if (/^(active|selected|current|hover|focus|disabled)$/i.test(token)) return false;
+        if (/^(is-|has-|state-|js-|idx-|index-|slide-?\d+)/i.test(token)) return false;
+        if (/^\d+$/.test(token)) return false;
+        return token.length >= 3;
+      })
+      .slice(0, 4);
+  }
+
+  function toCssProp(prop) {
+    return prop.replace(/([A-Z])/g, '-$1').toLowerCase();
+  }
+
+  function isFragileSelector(selector) {
+    return /:nth-(of-type|child)\(/.test(selector)
+      || /\.(active|selected|current)\b/.test(selector)
+      || /\[data-(debug|original|vcomp)/.test(selector);
+  }
+
+  function addCleanWarning(kind, target, reason) {
+    cleanExportWarnings.push({ kind, target, reason });
+  }
+
+  function uniqueSelectorMatches(doc, selector, expectedEl) {
+    try {
+      const matches = Array.from(doc.querySelectorAll(selector));
+      return matches.length === 1 && matches[0] === expectedEl;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function getSlideRootForElement(el) {
+    return el?.closest?.('.slide') || null;
+  }
+
+  function getSlideScopeSelector(slideRoot, doc) {
+    if (!slideRoot) return null;
+    if (slideRoot.id) return `#${cssEscapeCompat(slideRoot.id)}`;
+    const tokens = getStableClassTokensFromName(slideRoot.className);
+    const candidates = [];
+    if (tokens.length >= 2) candidates.push(`.slide.${cssEscapeCompat(tokens[0])}.${cssEscapeCompat(tokens[1])}`);
+    if (tokens.length >= 1) candidates.push(`.slide.${cssEscapeCompat(tokens[0])}`);
+    for (const candidate of candidates) {
+      if (uniqueSelectorMatches(doc, candidate, slideRoot)) return candidate;
+    }
+    return null;
+  }
+
+  function getElementSegmentCandidates(el) {
+    if (!el || el.nodeType !== 1) return [];
+    if (el.id) return [`#${cssEscapeCompat(el.id)}`];
+    const tag = el.tagName.toLowerCase();
+    const tokens = getStableClassTokensFromName(el.className);
+    const candidates = [];
+    if (tokens.length >= 2) {
+      candidates.push(`${tag}.${cssEscapeCompat(tokens[0])}.${cssEscapeCompat(tokens[1])}`);
+      candidates.push(`.${cssEscapeCompat(tokens[0])}.${cssEscapeCompat(tokens[1])}`);
+    }
+    if (tokens.length >= 1) {
+      candidates.push(`${tag}.${cssEscapeCompat(tokens[0])}`);
+      candidates.push(`.${cssEscapeCompat(tokens[0])}`);
+    }
+    candidates.push(tag);
+    return Array.from(new Set(candidates));
+  }
+
+  function buildSemanticSelectorForElement(el, doc) {
+    if (!el || el.nodeType !== 1) return null;
+    if (el.id) return `#${cssEscapeCompat(el.id)}`;
+    const slideRoot = getSlideRootForElement(el);
+    const slideScope = getSlideScopeSelector(slideRoot, doc);
+    if (slideRoot && el === slideRoot) return slideScope;
+
+    const path = [];
+    let current = el;
+    while (current && current.nodeType === 1 && current !== slideRoot) {
+      const candidates = getElementSegmentCandidates(current);
+      let chosen = null;
+      for (const candidate of candidates) {
+        const trialPath = [candidate, ...path].join(' > ');
+        const scoped = slideScope ? `${slideScope} ${trialPath}` : trialPath;
+        if (uniqueSelectorMatches(doc, scoped, el)) return scoped;
+        if (!chosen) chosen = candidate;
+      }
+      path.unshift(chosen || current.tagName.toLowerCase());
+      current = current.parentElement;
+    }
+
+    if (slideScope && path.length) {
+      const fallback = `${slideScope} ${path.join(' > ')}`;
+      if (uniqueSelectorMatches(doc, fallback, el)) return fallback;
+    }
+
+    const globalFallback = path.join(' > ');
+    if (globalFallback && uniqueSelectorMatches(doc, globalFallback, el)) return globalFallback;
+    return null;
+  }
+
+  function resolveSelectorForExport(selector, mode, doc) {
+    const frameDoc = doc || getFrameDocument();
+    const result = {
+      originalSelector: selector,
+      exportSelector: selector,
+      cleanSelector: null,
+      omitted: false,
+      reason: '',
+      slideScope: ''
+    };
+    if (!frameDoc) {
+      result.omitted = mode === 'clean';
+      result.reason = 'preview document is unavailable';
+      return result;
+    }
+    let el = null;
+    try {
+      el = frameDoc.querySelector(selector);
+    } catch (err) {
+      result.omitted = mode === 'clean';
+      result.reason = 'selector is invalid';
+      return result;
+    }
+    if (!el) {
+      result.omitted = mode === 'clean';
+      result.reason = 'selector no longer resolves';
+      return result;
+    }
+    const slideRoot = getSlideRootForElement(el);
+    result.slideScope = slideRoot?.id || '';
+    const cleanSelector = buildSemanticSelectorForElement(el, frameDoc);
+    if (mode === 'unsafe') {
+      result.cleanSelector = cleanSelector;
+      result.reason = isFragileSelector(selector) ? 'fragile runtime selector preserved in unsafe export' : '';
+      return result;
+    }
+    if (!cleanSelector) {
+      result.omitted = true;
+      result.reason = 'no stable semantic selector found';
+      return result;
+    }
+    result.cleanSelector = cleanSelector;
+    result.exportSelector = cleanSelector;
+    result.reason = cleanSelector !== selector ? 'rewritten to a page-scoped semantic selector' : '';
+    return result;
+  }
+
+  function buildCssBlock(selectors, props, comment = '') {
+    const entries = Object.entries(props || {});
+    if (!selectors.length || !entries.length) return '';
+    let css = '';
+    if (comment) css += `\n/* ${comment} */\n`;
+    css += `${selectors.join(',\n')} {\n`;
+    entries.forEach(([prop, val]) => {
+      css += `  ${toCssProp(prop)}: ${val};\n`;
     });
+    css += '}\n';
     return css;
   }
 
-  function exportCSS() {
-    if (singleChanges.size === 0 && groupChanges.size === 0) { alert(dt('noChangesToExport')); return; }
-    showModal(dt('cssOverridesTitle'), generateCSS());
+  function collectExportArtifacts(mode = getExportMode()) {
+    const frameDoc = getFrameDocument();
+    cleanExportWarnings = [];
+    const cssBlocks = [];
+    const transformedSingle = [];
+    const transformedGroup = [];
+    const transformedGeometry = [];
+
+    const headerLines = ['/* Slide Debugger - CSS Overrides */'];
+    headerLines.push(mode === 'clean' ? `/* ${dt('cleanExportNote')} */` : `/* ${dt('unsafeExportNote')} */`);
+
+    singleChanges.forEach((change, selector) => {
+      const styleProps = Object.fromEntries(Object.entries(change.props || {}).filter(([prop]) => prop !== 'textContent'));
+      const textContent = Object.prototype.hasOwnProperty.call(change.props || {}, 'textContent') ? change.props.textContent : null;
+      const resolved = resolveSelectorForExport(selector, mode, frameDoc);
+      if (mode === 'clean' && Object.keys(styleProps).length && resolved.omitted) {
+        addCleanWarning('single-style', selector, resolved.reason);
+      }
+      if (mode === 'clean' && textContent != null && resolved.omitted && Object.keys(styleProps).length === 0) {
+        addCleanWarning('single-text', selector, resolved.reason);
+      }
+      if (Object.keys(styleProps).length && !(mode === 'clean' && resolved.omitted)) {
+        cssBlocks.push(buildCssBlock([resolved.exportSelector], styleProps, resolved.reason || `Single: ${selector}`));
+      }
+      transformedSingle.push({
+        selector,
+        exportSelector: resolved.exportSelector,
+        cleanSelector: resolved.cleanSelector,
+        omittedInClean: mode === 'clean' && resolved.omitted,
+        reason: resolved.reason,
+        props: { ...change.props },
+        exportedStyleProps: { ...styleProps },
+        exportedTextContent: textContent
+      });
+    });
+
+    groupChanges.forEach(group => {
+      const styleProps = Object.fromEntries(Object.entries(group.props || {}).filter(([prop]) => prop !== 'textContent'));
+      if (!Object.keys(styleProps).length) {
+        transformedGroup.push({
+          id: group.id,
+          label: group.label,
+          selectors: group.selectors.slice(),
+          exportSelectors: [],
+          omittedSelectors: [],
+          reason: '',
+          props: { ...group.props }
+        });
+        return;
+      }
+      const exportSelectors = [];
+      const omittedSelectors = [];
+      (group.selectors || []).forEach(selector => {
+        const resolved = resolveSelectorForExport(selector, mode, frameDoc);
+        if (mode === 'clean' && resolved.omitted) {
+          omittedSelectors.push({ selector, reason: resolved.reason });
+          addCleanWarning('group-style', selector, resolved.reason);
+          return;
+        }
+        exportSelectors.push(resolved.exportSelector);
+      });
+      const uniqueSelectors = Array.from(new Set(exportSelectors));
+      if (uniqueSelectors.length) {
+        cssBlocks.push(buildCssBlock(uniqueSelectors, styleProps, `Group: ${group.label}`));
+      }
+      transformedGroup.push({
+        id: group.id,
+        label: group.label,
+        selectors: group.selectors.slice(),
+        exportSelectors: uniqueSelectors,
+        omittedSelectors,
+        reason: uniqueSelectors.length ? '' : 'all selectors were omitted',
+        props: { ...group.props }
+      });
+    });
+
+    geometryChanges.forEach((geometry, selector) => {
+      const normalized = normalizeGeometry(geometry);
+      if (isDefaultGeometry(normalized)) return;
+      const resolved = resolveSelectorForExport(selector, 'unsafe', frameDoc);
+      transformedGeometry.push({
+        selector,
+        exportSelector: resolved.exportSelector,
+        geometry: { ...normalized }
+      });
+      if (mode === 'clean') {
+        addCleanWarning('geometry', selector, 'geometry transforms are omitted from clean export');
+        return;
+      }
+      const geometryProps = {};
+      if (Math.abs(normalized.translateX || 0) >= 0.001 || Math.abs(normalized.translateY || 0) >= 0.001) {
+        geometryProps.transformOrigin = normalized.transformOrigin || 'top left';
+        geometryProps.transform = `translate(${normalized.translateX}px, ${normalized.translateY}px)`;
+      }
+      if (normalized.width != null) geometryProps.width = `${normalized.width}px`;
+      if (normalized.height != null) geometryProps.height = `${normalized.height}px`;
+      cssBlocks.push(buildCssBlock([resolved.exportSelector], geometryProps, `Geometry: ${selector}`));
+    });
+
+    if (mode === 'clean' && cleanExportWarnings.length) {
+      headerLines.push(`/* ${dt('omittedUnsafe')}: ${cleanExportWarnings.length} */`);
+      cleanExportWarnings.forEach(item => {
+        headerLines.push(`/* - ${item.kind}: ${item.target} (${item.reason}) */`);
+      });
+    }
+
+    const css = [headerLines.join('\n'), ...cssBlocks.filter(Boolean)].join('\n').trim() + '\n';
+
+    return {
+      mode,
+      css,
+      warnings: cleanExportWarnings.slice(),
+      singleChanges: transformedSingle,
+      groupChanges: transformedGroup,
+      geometryChanges: transformedGeometry
+    };
   }
 
-  function exportHTML() {
-    // Get the current HTML from the iframe and apply changes
+  function generateCSS(mode = getExportMode()) {
+    return collectExportArtifacts(mode).css;
+  }
+
+  function buildExportDocumentFromCurrentFrame() {
     const frame = document.getElementById('previewFrame');
     let html;
     try {
       html = frame.contentDocument.documentElement.outerHTML;
-    } catch(e) {
+    } catch (e) {
       html = originalHTML;
     }
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    ['inspector-overlay', 'selected-overlay', 'transform-box'].forEach(id => {
+      doc.getElementById(id)?.remove();
+    });
+    doc.querySelectorAll('script').forEach(script => {
+      if ((script.textContent || '').includes('inspector-overlay')) script.remove();
+    });
+    const groupStyle = doc.getElementById('debugger-group-overrides');
+    if (groupStyle) groupStyle.id = 'slide-debugger-unsafe-group-overrides';
+    const geometryStyle = doc.getElementById('debugger-geometry-overrides');
+    if (geometryStyle) geometryStyle.id = 'slide-debugger-unsafe-geometry-overrides';
+    doc.querySelectorAll('[data-debug-modified], [data-original-style], [data-original-text], [data-vcomp]').forEach(el => {
+      el.removeAttribute('data-debug-modified');
+      el.removeAttribute('data-original-style');
+      el.removeAttribute('data-original-text');
+      el.removeAttribute('data-vcomp');
+    });
+    return doc;
+  }
 
-    // Clean up: remove inspector overlays and script
-    html = html.replace(/<div id="inspector-overlay"[^>]*><\/div>/g, '');
-    html = html.replace(/<div id="selected-overlay"[^>]*><\/div>/g, '');
-    html = html.replace(/<script>[\s\S]*?inspector-overlay[\s\S]*?<\/script>/g, '');
-    html = html.replace(/data-debug-modified="true"/g, '');
-    html = html.replace(/data-original-text="[^"]*"/g, '');
-    html = html.replace(/data-vcomp="[^"]*"/g, '');
+  function generateExportHTML(mode = getExportMode()) {
+    if (mode === 'unsafe') {
+      return '<!DOCTYPE html>\n' + buildExportDocumentFromCurrentFrame().documentElement.outerHTML;
+    }
 
-    html = html.replace(/data-original-style="[^"]*"/g, '');
-    showModal(dt('modifiedHtmlTitle'), html);
+    const artifacts = collectExportArtifacts('clean');
+    const doc = new DOMParser().parseFromString(originalHTML, 'text/html');
+    if (!doc.head) {
+      const head = doc.createElement('head');
+      doc.documentElement.insertBefore(head, doc.body || null);
+    }
+    singleChanges.forEach((change, selector) => {
+      if (!Object.prototype.hasOwnProperty.call(change.props || {}, 'textContent')) return;
+      try {
+        const target = doc.querySelector(selector);
+        if (target) {
+          target.textContent = change.props.textContent;
+        } else {
+          addCleanWarning('single-text', selector, 'text target not found in source HTML');
+        }
+      } catch (err) {
+        addCleanWarning('single-text', selector, 'text selector is invalid');
+      }
+    });
+    const styleTag = doc.createElement('style');
+    styleTag.id = 'slide-debugger-clean-export';
+    styleTag.textContent = artifacts.css;
+    doc.head.appendChild(styleTag);
+    return '<!DOCTYPE html>\n' + doc.documentElement.outerHTML;
+  }
+
+  function generateChangesPayload(mode = getExportMode()) {
+    const artifacts = collectExportArtifacts(mode);
+    return {
+      sourceFile: currentFileName || 'slides.html',
+      exportedAt: new Date().toISOString(),
+      exportMode: mode,
+      currentRevisionId: historyEntries[historyCursor]?.id || null,
+      warnings: artifacts.warnings,
+      structuralEditCounts: Object.fromEntries(structuralEditCounts.entries()),
+      singleChanges: artifacts.singleChanges,
+      groupChanges: artifacts.groupChanges,
+      geometryChanges: artifacts.geometryChanges,
+      history: historyEntries
+    };
+  }
+
+  function exportCSS() {
+    if (singleChanges.size === 0 && groupChanges.size === 0 && geometryChanges.size === 0) { alert(dt('noChangesToExport')); return; }
+    const mode = getExportMode();
+    const css = generateCSS(mode);
+    downloadTextFile(buildExportName('overrides', 'css', mode), css, 'text/css;charset=utf-8');
+  }
+
+  function exportChanges() {
+    if (singleChanges.size === 0 && groupChanges.size === 0 && geometryChanges.size === 0) { alert(dt('noChangesToExport')); return; }
+    const mode = getExportMode();
+    const payload = generateChangesPayload(mode);
+    downloadTextFile(buildExportName('changes', 'json', mode), JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+  }
+
+  function exportHTML() {
+    const mode = getExportMode();
+    const html = generateExportHTML(mode);
+    downloadTextFile(buildExportName('debugged', 'html', mode), html, 'text/html;charset=utf-8');
+  }
+
+  async function saveLocalBundle() {
+    if (!backendAvailable) {
+      alert(dt('backendNeedsServer'));
+      return;
+    }
+
+    const mode = getExportMode();
+    const entries = [
+      {
+        filename: `saved/${buildExportName('debugged', 'html', mode)}`,
+        content: generateExportHTML(mode)
+      }
+    ];
+
+    if (singleChanges.size > 0 || groupChanges.size > 0 || geometryChanges.size > 0) {
+      entries.push({
+        filename: `saved/${buildExportName('overrides', 'css', mode)}`,
+        content: generateCSS(mode)
+      });
+      entries.push({
+        filename: `saved/${buildExportName('changes', 'json', mode)}`,
+        content: JSON.stringify(generateChangesPayload(mode), null, 2)
+      });
+    }
+
+    try {
+      const res = await fetch('/api/save-bundle', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ entries })
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'save failed');
+      }
+      const savedPaths = (data.saved || []).map(item => item.path).join('\n');
+      alert(`${dt('saveLocalDone')}\n${savedPaths}`);
+    } catch (err) {
+      alert(`${dt('saveLocalFailed')}: ${err.message}`);
+    }
+  }
+
+  function buildExportName(suffix, ext, mode = getExportMode()) {
+    const sourceName = currentFileName || 'slides.html';
+    const base = sourceName.replace(/\.[^.]+$/, '') || 'slides';
+    return `${base}-${mode}-${suffix}.${ext}`;
+  }
+
+  function downloadTextFile(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   function showModal(title, content) {
@@ -1320,14 +2738,39 @@
   }
 
   document.getElementById('modal').addEventListener('click', e => { if(e.target===e.currentTarget) closeModal(); });
+  document.addEventListener('click', e => {
+    const menu = document.getElementById('inspectContextMenu');
+    if (!menu.classList.contains('show')) return;
+    if (!menu.contains(e.target)) hideInspectContextMenu();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') hideInspectContextMenu();
+  });
 
   // ===== Drag & Drop =====
   const dropZone = document.getElementById('dropZone');
+  const sidebarUploadCard = document.getElementById('sidebarUploadCard');
   dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.style.borderColor = 'var(--accent)'; });
   dropZone.addEventListener('dragleave', () => { dropZone.style.borderColor = ''; });
   dropZone.addEventListener('drop', e => {
     e.preventDefault();
     dropZone.style.borderColor = '';
+    const file = e.dataTransfer.files[0];
+    if (file && file.name.endsWith('.html')) {
+      loadFile({target: {files: [file]}});
+    }
+  });
+
+  sidebarUploadCard.addEventListener('dragover', e => {
+    e.preventDefault();
+    sidebarUploadCard.classList.add('dragover');
+  });
+  sidebarUploadCard.addEventListener('dragleave', () => {
+    sidebarUploadCard.classList.remove('dragover');
+  });
+  sidebarUploadCard.addEventListener('drop', e => {
+    e.preventDefault();
+    sidebarUploadCard.classList.remove('dragover');
     const file = e.dataTransfer.files[0];
     if (file && file.name.endsWith('.html')) {
       loadFile({target: {files: [file]}});
