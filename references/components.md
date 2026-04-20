@@ -56,6 +56,35 @@ Copy-paste-ready HTML blocks for each slide pattern. Every block includes the fu
 
 No JS required.
 
+### Academic Variant: `cover-no-date`
+
+Use this when the deck is course-oriented, academic, or research-heavy and the default cover feels too much like a team pitch. Keep the pattern name as `cover`, but trim the optional date/team/logo blocks unless they materially help the audience.
+
+```html
+<!-- SLIDE: Cover (Academic Variant: cover-no-date) -->
+<div class="slide cover-slide" id="slideN">
+  <div class="safe-viewport">
+    <div class="content-wrapper">
+      <h1 class="title">Policy Evaluation of HKUCoin</h1>
+      <h2 class="subtitle">Mechanism, Risks, and Implementation Implications</h2>
+      <div class="team-section" style="max-width:1280px;">
+        <h3 class="team-title">Research Focus</h3>
+        <div style="font-size:28px;line-height:1.6;color:var(--text-primary);">
+          Final project for an academic audience. Remove date, logo, and speaker-role clutter unless required.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+Budget guidance:
+
+- Title: ideally 8-16 words, avoid multi-line overflow
+- Subtitle: 1-2 compact lines
+- Team/date/logo: optional, not mandatory
+- If the cover still feels crowded after 2 edits, remove metadata before shrinking typography
+
 ---
 
 ## 2. Part Divider
@@ -219,6 +248,46 @@ if (currentSlide === N && !window.__chartNInited) {
   window.__chartNInited = true;
 }
 ```
+
+### Academic Variant: `analysis-4-card-academic`
+
+Keep the base pattern family for analysis/comparison slides, but use this variant when you need repeated evidence cards instead of a sales-style left/right argument. It works well for literature review, policy comparison, empirical findings, and multi-factor interpretation.
+
+```html
+<!-- SLIDE: Two-Panel Analysis (Academic Variant: analysis-4-card-academic) -->
+<div class="slide content-slide" id="slideN">
+  <div class="safe-viewport">
+    <div class="unified-slide">
+      <h1 class="slide-title">Four Evidence Streams Point in the Same Direction</h1>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;width:100%;flex:1;min-height:0;">
+        <div class="grid-panel">
+          <h3 style="font-size:24px;font-weight:800;color:var(--accent);margin-bottom:12px;">Mechanism</h3>
+          <div style="font-size:20px;line-height:1.55;color:var(--text-primary);">Summarize the first analytical pillar in 2-3 short sentences.</div>
+        </div>
+        <div class="grid-panel">
+          <h3 style="font-size:24px;font-weight:800;color:var(--accent);margin-bottom:12px;">Evidence</h3>
+          <div style="font-size:20px;line-height:1.55;color:var(--text-primary);">Use one compact chart, table excerpt, or statistic block.</div>
+        </div>
+        <div class="grid-panel">
+          <h3 style="font-size:24px;font-weight:800;color:var(--accent);margin-bottom:12px;">Constraint</h3>
+          <div style="font-size:20px;line-height:1.55;color:var(--text-primary);">State the limiting condition instead of hiding caveats in footnotes.</div>
+        </div>
+        <div class="grid-panel">
+          <h3 style="font-size:24px;font-weight:800;color:var(--accent);margin-bottom:12px;">Implication</h3>
+          <div style="font-size:20px;line-height:1.55;color:var(--text-primary);">End with one consequence the audience should carry into the next slide.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+Budget guidance:
+
+- 4 cards max on one page
+- Card title: 1 line preferred, 2 lines max
+- Card body: 45-70 words equivalent per card
+- If cards need repeated width/padding fixes, switch to a wider asymmetric layout instead of shrinking all text
 
 ---
 
@@ -709,7 +778,7 @@ No JS required. Grid adapts: `repeat(2,1fr)` for 4 items, `repeat(3,1fr)` for 6-
 
 ## 16. Closing / CTA
 
-The final slide with a call-to-action, contact info, or thank-you message. Every presentation needs one.
+The final slide with a call-to-action, contact info, or thank-you message. Keep the pattern name as `closing`, but for academic decks the default variant should usually be recap-driven rather than CTA-driven.
 
 ```html
 <!-- SLIDE: Closing CTA -->
@@ -736,6 +805,48 @@ The final slide with a call-to-action, contact info, or thank-you message. Every
 ```
 
 No JS required.
+
+### Academic Variant: `closing-summary-wide`
+
+For course or research decks, the academic default should be: summary + recurring pattern + final takeaway. This is usually a better fit than a narrow contact/CTA ending.
+
+```html
+<!-- SLIDE: Closing (Academic Variant: closing-summary-wide) -->
+<div class="slide content-slide" id="slideN">
+  <div class="safe-viewport">
+    <div class="unified-slide" style="justify-content:center;">
+      <h1 class="slide-title">What the Evidence Consistently Suggests</h1>
+      <div class="grid-panel" style="width:100%;max-width:1560px;padding:32px 36px;gap:24px;">
+        <div style="font-size:34px;font-weight:900;color:var(--accent);">Recurring pattern</div>
+        <div style="font-size:28px;line-height:1.55;color:var(--text-primary);">
+          Across mechanism, data, and scenario analysis, the same bottleneck keeps reappearing. Summarize that pattern here before the audience leaves the deck.
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+          <div style="background:var(--bg-accent-tinted);border-radius:16px;padding:20px;">
+            <div style="font-size:18px;color:var(--text-muted);margin-bottom:6px;">Finding 1</div>
+            <div style="font-size:24px;font-weight:800;color:var(--text-emphasis);">Short recap</div>
+          </div>
+          <div style="background:var(--bg-accent-tinted);border-radius:16px;padding:20px;">
+            <div style="font-size:18px;color:var(--text-muted);margin-bottom:6px;">Finding 2</div>
+            <div style="font-size:24px;font-weight:800;color:var(--text-emphasis);">Short recap</div>
+          </div>
+          <div style="background:var(--bg-accent-tinted);border-radius:16px;padding:20px;">
+            <div style="font-size:18px;color:var(--text-muted);margin-bottom:6px;">Takeaway</div>
+            <div style="font-size:24px;font-weight:800;color:var(--text-emphasis);">One final sentence</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+Budget guidance:
+
+- Final statement: 20-40 words
+- Recap cards: 3 max
+- Avoid narrow sidebars unless the slide is intentionally asymmetrical
+- If the closing needs repeated width/max-width fixes, widen the summary block instead of compressing the quote
 
 ---
 

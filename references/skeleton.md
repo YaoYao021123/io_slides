@@ -2,6 +2,12 @@
 
 This is a **complete, runnable HTML file**. Open it directly in a browser — it works. Use it as your starting point for every new presentation.
 
+For v2 usage:
+
+- Prefer `display: none / block` style slide gating over opacity-only cross-fades. It is less elegant, but much more robust against slide ghosting in real browser playback.
+- Keep the existing pattern names, but feel free to use academic variants such as `cover-no-date`, `analysis-4-card-academic`, and `closing-summary-wide` when the deck is lecture-, coursework-, or research-oriented.
+- If one slide needs 3 structural fixes in the debugger, stop patching and go back to pattern choice.
+
 When adding slides: copy the full `<div class="slide">...</div>` block from `references/components.md`, add chart init functions if needed, and update the `slideIds` / `totalSlides` variables in the JS section.
 
 ```html
@@ -44,8 +50,8 @@ When adding slides: copy the full `<div class="slide">...</div>` block from `ref
     }
 
     /* ===== SLIDES ===== */
-    .slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: .6s; }
-    .slide.active { opacity: 1; visibility: visible; }
+    .slide { position: absolute; inset: 0; display: none; }
+    .slide.active { display: block; }
 
     .content-wrapper { width: 100%; max-width: 1824px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; flex: 1; }
     .center-abs { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 100%; max-width: 1824px; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -142,6 +148,7 @@ When adding slides: copy the full `<div class="slide">...</div>` block from `ref
               </div>
             </div>
             <div class="date">October 2025</div>
+            <!-- Academic cover variant: remove the team/date block entirely if the slide should read like a paper title page instead of a team pitch. -->
           </div>
         </div>
       </div>
