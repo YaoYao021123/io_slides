@@ -241,7 +241,7 @@
 
         <!-- Typography -->
         <div class="prop-group">
-          <div class="prop-label">Font Size</div>
+          <div class="prop-label" id="labelFontSize">Font Size</div>
           <div class="prop-row">
             <input type="range" class="prop-input" id="propFontSize" min="8" max="120" value="16" oninput="applyProp('fontSize',this.value+'px')">
             <input type="number" class="prop-input" id="propFontSizeNum" style="width:50px;flex:none" min="8" max="120" value="16" onchange="applyProp('fontSize',this.value+'px')">
@@ -249,7 +249,7 @@
           </div>
         </div>
         <div class="prop-group">
-          <div class="prop-label">Font Weight</div>
+          <div class="prop-label" id="labelFontWeight">Font Weight</div>
           <select class="prop-select" id="propFontWeight" onchange="applyProp('fontWeight',this.value)">
             <option value="400">400 - Regular</option>
             <option value="500">500 - Medium</option>
@@ -260,14 +260,14 @@
           </select>
         </div>
         <div class="prop-group">
-          <div class="prop-label">Line Height</div>
+          <div class="prop-label" id="labelLineHeight">Line Height</div>
           <div class="prop-row">
             <input type="range" class="prop-input" id="propLineHeight" min="0.8" max="2.5" step="0.05" value="1.4" oninput="applyProp('lineHeight',this.value)">
             <input type="number" class="prop-input" id="propLineHeightNum" style="width:50px;flex:none" min="0.8" max="2.5" step="0.05" value="1.4" onchange="applyProp('lineHeight',this.value)">
           </div>
         </div>
         <div class="prop-group">
-          <div class="prop-label">Color</div>
+          <div class="prop-label" id="labelTextColor">Text Color</div>
           <div class="prop-row">
             <input type="color" class="prop-input" id="propColor" value="#E5E7EB" onchange="applyProp('color',this.value)">
             <input type="text" class="prop-input" id="propColorText" value="#E5E7EB" onchange="applyProp('color',this.value)" placeholder="#hex or rgb()">
@@ -276,7 +276,7 @@
 
         <!-- Spacing -->
         <div class="prop-group">
-          <div class="prop-label">Padding</div>
+          <div class="prop-label" id="labelPadding">Padding</div>
           <div class="prop-row">
             <input type="number" class="prop-input" id="propPaddingTop" placeholder="Top" min="0" onchange="applyPadding()">
             <input type="number" class="prop-input" id="propPaddingRight" placeholder="Right" min="0" onchange="applyPadding()">
@@ -285,7 +285,7 @@
           </div>
         </div>
         <div class="prop-group">
-          <div class="prop-label">Margin Bottom</div>
+          <div class="prop-label" id="labelMarginBottom">Margin Bottom</div>
           <div class="prop-row">
             <input type="number" class="prop-input" id="propMarginBottom" min="0" placeholder="0" onchange="applyProp('marginBottom',this.value+'px')">
             <span class="prop-unit">px</span>
@@ -294,19 +294,19 @@
 
         <!-- Size -->
         <div class="prop-group">
-          <div class="prop-label">Width</div>
+          <div class="prop-label" id="labelWidth">Width</div>
           <div class="prop-row">
             <input type="text" class="prop-input" id="propWidth" placeholder="auto" onchange="applyProp('width',this.value)">
           </div>
         </div>
         <div class="prop-group">
-          <div class="prop-label">Max Width</div>
+          <div class="prop-label" id="labelMaxWidth">Max Width</div>
           <div class="prop-row">
             <input type="text" class="prop-input" id="propMaxWidth" placeholder="none" onchange="applyProp('maxWidth',this.value)">
           </div>
         </div>
         <div class="prop-group">
-          <div class="prop-label">Opacity</div>
+          <div class="prop-label" id="labelOpacity">Opacity</div>
           <div class="prop-row">
             <input type="range" class="prop-input" id="propOpacity" min="0" max="1" step="0.05" value="1" oninput="applyProp('opacity',this.value)">
             <span class="prop-unit" id="propOpacityVal">1</span>
@@ -314,32 +314,32 @@
         </div>
 
         <div class="prop-group" id="geometryGroup">
-          <div class="prop-label">Geometry</div>
+          <div class="prop-label" id="labelGeometry">Geometry</div>
           <div class="geometry-note" id="geometryNote">Tree Transform: affects the selected node and its descendants.</div>
           <div class="geometry-grid">
             <div>
-              <div class="prop-label">X</div>
+              <div class="prop-label" id="labelGeometryX">X</div>
               <div class="prop-row">
                 <input type="number" class="prop-input" id="propTranslateX" step="1" onchange="applyGeometryFromInputs()">
                 <span class="prop-unit">px</span>
               </div>
             </div>
             <div>
-              <div class="prop-label">Y</div>
+              <div class="prop-label" id="labelGeometryY">Y</div>
               <div class="prop-row">
                 <input type="number" class="prop-input" id="propTranslateY" step="1" onchange="applyGeometryFromInputs()">
                 <span class="prop-unit">px</span>
               </div>
             </div>
             <div>
-              <div class="prop-label">Width</div>
+              <div class="prop-label" id="labelGeometryWidth">Width</div>
               <div class="prop-row">
                 <input type="number" class="prop-input" id="propGeomWidth" step="1" min="1" onchange="applyGeometryFromInputs()">
                 <span class="prop-unit">px</span>
               </div>
             </div>
             <div>
-              <div class="prop-label">Height</div>
+              <div class="prop-label" id="labelGeometryHeight">Height</div>
               <div class="prop-row">
                 <input type="number" class="prop-input" id="propGeomHeight" step="1" min="1" onchange="applyGeometryFromInputs()">
                 <span class="prop-unit">px</span>
@@ -353,7 +353,7 @@
 
         <!-- Text editing -->
         <div class="prop-group" id="textEditGroup" style="display:none">
-          <div class="prop-label">Text Content</div>
+          <div class="prop-label" id="labelTextContent">Text Content</div>
           <textarea class="prop-input" id="propTextContent" rows="3" style="resize:vertical;min-height:60px;line-height:1.5;font-family:'Inter',sans-serif" oninput="applyText(this.value)"></textarea>
           <div id="textWarning" style="font-size:10px;color:var(--accent);margin-top:4px;display:none"></div>
         </div>
@@ -436,7 +436,7 @@
       geometry: 'Geometry', geometryChanges: 'Geometry', geometryX: 'X', geometryY: 'Y', geometryWidth: 'Width', geometryHeight: 'Height',
       geometryNote: 'Tree resize: move uses translate, resize uses real width and height on the selected subtree.',
       resetGeometry: 'Reset Geometry',
-      fontSize: 'Font Size', fontWeight: 'Font Weight', lineHeight: 'Line Height', color: 'Color',
+      fontSize: 'Font Size', fontWeight: 'Font Weight', lineHeight: 'Line Height', textColor: 'Text Color',
       padding: 'Padding', marginBottom: 'Margin Bottom', width: 'Width', maxWidth: 'Max Width', opacity: 'Opacity',
       textContent: 'Text Content', textWarning: 'Contains child elements — editing will replace them',
       changes: 'Changes', singleChanges: 'Single', groupChanges: 'Group', close: 'Close', copyToClipboard: 'Copy to Clipboard', copied: 'Copied!',
@@ -475,7 +475,7 @@
       geometry: '几何变换', geometryChanges: '几何', geometryX: 'X', geometryY: 'Y', geometryWidth: 'Width', geometryHeight: 'Height',
       geometryNote: '树级尺寸调整：移动使用位移，缩放使用当前子树的真实宽高。',
       resetGeometry: '重置几何',
-      fontSize: '字体大小', fontWeight: '字体粗细', lineHeight: '行高', color: '颜色',
+      fontSize: '字体大小', fontWeight: '字体粗细', lineHeight: '行高', textColor: '文字颜色',
       padding: '内边距', marginBottom: '下外边距', width: '宽度', maxWidth: '最大宽度', opacity: '不透明度',
       textContent: '文本内容', textWarning: '包含子元素 — 编辑将替换子元素内容',
       changes: '修改记录', singleChanges: '单元素', groupChanges: '组规则', close: '关闭', copyToClipboard: '复制到剪贴板', copied: '已复制！',
@@ -512,8 +512,21 @@
     document.getElementById('groupTitle').textContent = dt('groupCandidates');
     document.getElementById('changesTitle').innerHTML = dt('changes')+' <span id="changeCount" style="color:var(--success)">'+(document.getElementById('changeCount')?.textContent||'0')+'</span>';
     document.getElementById('historyTitle').innerHTML = dt('history')+' <span id="historyCount" style="color:var(--info)">'+(document.getElementById('historyCount')?.textContent||'0')+'</span>';
-    const pl = document.querySelectorAll('.prop-label');
-    ['fontSize','fontWeight','lineHeight','color','padding','marginBottom','width','maxWidth','opacity','geometry','geometryX','geometryY','geometryWidth','geometryHeight','textContent'].forEach((k,i)=>{if(pl[i])pl[i].textContent=dt(k);});
+    document.getElementById('labelFontSize').textContent = dt('fontSize');
+    document.getElementById('labelFontWeight').textContent = dt('fontWeight');
+    document.getElementById('labelLineHeight').textContent = dt('lineHeight');
+    document.getElementById('labelTextColor').textContent = dt('textColor');
+    document.getElementById('labelPadding').textContent = dt('padding');
+    document.getElementById('labelMarginBottom').textContent = dt('marginBottom');
+    document.getElementById('labelWidth').textContent = dt('width');
+    document.getElementById('labelMaxWidth').textContent = dt('maxWidth');
+    document.getElementById('labelOpacity').textContent = dt('opacity');
+    document.getElementById('labelGeometry').textContent = dt('geometry');
+    document.getElementById('labelGeometryX').textContent = dt('geometryX');
+    document.getElementById('labelGeometryY').textContent = dt('geometryY');
+    document.getElementById('labelGeometryWidth').textContent = dt('geometryWidth');
+    document.getElementById('labelGeometryHeight').textContent = dt('geometryHeight');
+    document.getElementById('labelTextContent').textContent = dt('textContent');
     document.getElementById('propPaddingTop').placeholder=dt('padT');
     document.getElementById('propPaddingRight').placeholder=dt('padR');
     document.getElementById('propPaddingBottom').placeholder=dt('padB');
