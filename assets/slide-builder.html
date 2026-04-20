@@ -481,6 +481,47 @@
         </select>
       </div>
 
+      <div class="field">
+        <label>Academic Variant</label>
+        <select id="editVariant" onchange="saveCurrentSlide()">
+          <option value="auto">Auto</option>
+          <option value="cover-no-date">cover-no-date</option>
+          <option value="analysis-4-card-academic">analysis-4-card-academic</option>
+          <option value="closing-summary-wide">closing-summary-wide</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Pattern Fit</label>
+        <div class="field-row">
+          <select id="editDensity" onchange="saveCurrentSlide()">
+            <option value="balanced">Balanced</option>
+            <option value="statement">Statement</option>
+            <option value="dense">Dense</option>
+          </select>
+          <select id="editStructure" onchange="saveCurrentSlide()">
+            <option value="auto">Auto structure</option>
+            <option value="horizontal">Horizontal</option>
+            <option value="vertical">Vertical</option>
+            <option value="grid">Grid</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Trim Defaults</label>
+        <select id="editTrimDefaults" onchange="saveCurrentSlide()">
+          <option value="auto">Auto</option>
+          <option value="remove">Remove date/team/logo/CTA if not needed</option>
+          <option value="keep">Keep standard pattern framing</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Fit Notes</label>
+        <textarea id="editFitNotes" placeholder=""></textarea>
+      </div>
+
       <div class="field" id="dividerFields" style="display:none">
         <label>Part Number & Speaker</label>
         <div class="field-row">
@@ -668,6 +709,25 @@
       slideTitle: 'Slide Title',
       slideTitlePh: '',
       pattern: 'Pattern',
+      academicVariant: 'Academic Variant',
+      patternFit: 'Pattern Fit',
+      trimDefaults: 'Trim Defaults',
+      fitNotes: 'Fit Notes',
+      fitNotesPh: 'Optional notes: recurring pattern, remove CTA/date, switch to wider academic closing, etc.',
+      variantAuto: 'Auto',
+      variantCoverNoDate: 'cover-no-date',
+      variantAnalysisAcademic: 'analysis-4-card-academic',
+      variantClosingSummaryWide: 'closing-summary-wide',
+      densityBalanced: 'Balanced',
+      densityStatement: 'Statement',
+      densityDense: 'Dense',
+      structureAuto: 'Auto structure',
+      structureHorizontal: 'Horizontal',
+      structureVertical: 'Vertical',
+      structureGrid: 'Grid',
+      trimAuto: 'Auto',
+      trimRemove: 'Remove date/team/logo/CTA if not needed',
+      trimKeep: 'Keep standard pattern framing',
       partNumberSpeaker: 'Part Number & Speaker',
       partNumPh: '',
       speakerPh: '',
@@ -811,6 +871,25 @@
       slideTitle: '幻灯片标题',
       slideTitlePh: '',
       pattern: '布局模式',
+      academicVariant: '学术变体',
+      patternFit: '版式匹配',
+      trimDefaults: '裁剪默认块',
+      fitNotes: '匹配备注',
+      fitNotesPh: '可选备注：重复分析页、去掉 CTA/日期、改成更宽的 academic closing 等。',
+      variantAuto: '自动',
+      variantCoverNoDate: 'cover-no-date',
+      variantAnalysisAcademic: 'analysis-4-card-academic',
+      variantClosingSummaryWide: 'closing-summary-wide',
+      densityBalanced: '平衡',
+      densityStatement: '表达型',
+      densityDense: '信息密集',
+      structureAuto: '自动结构',
+      structureHorizontal: '横向',
+      structureVertical: '纵向',
+      structureGrid: '网格',
+      trimAuto: '自动',
+      trimRemove: '如无必要则移除日期/团队/Logo/CTA',
+      trimKeep: '保留标准 pattern 框架',
       partNumberSpeaker: 'Part 编号 & 演讲者',
       partNumPh: '',
       speakerPh: '',
@@ -982,13 +1061,18 @@
     const editorLabels = document.querySelectorAll('.slide-editor label');
     if (editorLabels[0]) editorLabels[0].textContent = t('slideTitle');
     if (editorLabels[1]) editorLabels[1].textContent = t('pattern');
-    if (editorLabels[2]) editorLabels[2].textContent = t('partNumberSpeaker');
-    if (editorLabels[3]) editorLabels[3].textContent = t('contentNotes');
-    if (editorLabels[4]) editorLabels[4].textContent = t('chartData');
-    if (editorLabels[5]) editorLabels[5].textContent = t('keyMetrics');
-    if (editorLabels[6]) editorLabels[6].textContent = t('slideImage');
+    if (editorLabels[2]) editorLabels[2].textContent = t('academicVariant');
+    if (editorLabels[3]) editorLabels[3].textContent = t('patternFit');
+    if (editorLabels[4]) editorLabels[4].textContent = t('trimDefaults');
+    if (editorLabels[5]) editorLabels[5].textContent = t('fitNotes');
+    if (editorLabels[6]) editorLabels[6].textContent = t('partNumberSpeaker');
+    if (editorLabels[7]) editorLabels[7].textContent = t('contentNotes');
+    if (editorLabels[8]) editorLabels[8].textContent = t('chartData');
+    if (editorLabels[9]) editorLabels[9].textContent = t('keyMetrics');
+    if (editorLabels[10]) editorLabels[10].textContent = t('slideImage');
 
     document.getElementById('editSlideTitle').placeholder = t('slideTitlePh');
+    document.getElementById('editFitNotes').placeholder = t('fitNotesPh');
     document.getElementById('editPartNum').placeholder = t('partNumPh');
     document.getElementById('editSpeaker').placeholder = t('speakerPh');
     document.getElementById('editSlideContent').placeholder = t('contentPh');
@@ -1000,6 +1084,22 @@
     const opts = sel.querySelectorAll('option');
     const pnKeys = ['pn-cover','pn-divider','pn-chart-metrics','pn-two-panel','pn-reason-sidebar','pn-asymmetric','pn-three-col','pn-timeline','pn-quote','pn-process','pn-bigstat','pn-imgtext','pn-before-after','pn-agenda','pn-icongrid','pn-closing','pn-table','pn-matrix','pn-custom'];
     opts.forEach((opt, i) => { if (pnKeys[i]) opt.textContent = t(pnKeys[i]); });
+    const variantOpts = document.querySelectorAll('#editVariant option');
+    ['variantAuto','variantCoverNoDate','variantAnalysisAcademic','variantClosingSummaryWide'].forEach((key, i) => {
+      if (variantOpts[i]) variantOpts[i].textContent = t(key);
+    });
+    const densityOpts = document.querySelectorAll('#editDensity option');
+    ['densityBalanced','densityStatement','densityDense'].forEach((key, i) => {
+      if (densityOpts[i]) densityOpts[i].textContent = t(key);
+    });
+    const structureOpts = document.querySelectorAll('#editStructure option');
+    ['structureAuto','structureHorizontal','structureVertical','structureGrid'].forEach((key, i) => {
+      if (structureOpts[i]) structureOpts[i].textContent = t(key);
+    });
+    const trimOpts = document.querySelectorAll('#editTrimDefaults option');
+    ['trimAuto','trimRemove','trimKeep'].forEach((key, i) => {
+      if (trimOpts[i]) trimOpts[i].textContent = t(key);
+    });
 
     // Theme cards
     const themeKeys = ['amber-gold','deep-teal','crimson-night','forest-shadow','silver-elite','volcanic-orange','paper-navy','cloud-teal','warm-terracotta','lavender-mist','sage-garden','blush-coral'];
@@ -1062,6 +1162,23 @@
   // Apply saved language on load
   document.addEventListener('DOMContentLoaded', () => applyLang());
   // ===== State =====
+  function defaultPlanning(pattern = 'custom') {
+    return {
+      variant: pattern === 'cover' || pattern === 'closing' ? 'auto' : 'auto',
+      density: 'balanced',
+      structure: 'auto',
+      trimDefaults: 'auto',
+      fitNotes: '',
+    };
+  }
+
+  function normalizePlanning(pattern, planning = {}) {
+    return {
+      ...defaultPlanning(pattern),
+      ...(planning || {})
+    };
+  }
+
   const state = {
     theme: 'amber-gold',
     title: '', subtitle: '', date: '',
@@ -1069,7 +1186,7 @@
     images: [], // [{name, base64}]
     members: [{name:'',role:''}],
     slides: [
-      {pattern:'cover', title:'Cover', content:'', chartData:'', metrics:'', partNum:'', speaker:'', image:null}
+      {pattern:'cover', title:'Cover', content:'', chartData:'', metrics:'', partNum:'', speaker:'', image:null, planning: defaultPlanning('cover')}
     ],
     editingSlide: -1,
   };
@@ -1170,6 +1287,7 @@
         <div class="slide-info">
           <div class="slide-pattern">${patternNames[s.pattern]}${s.image?'<span class="slide-has-img">IMG</span>':''}</div>
           <input class="slide-title-input" value="${s.title}" placeholder="${t('slideTitlePh')}" onclick="event.stopPropagation()" onchange="state.slides[${i}].title=this.value">
+          ${s.planning && (s.planning.variant !== 'auto' || s.planning.density !== 'balanced' || s.planning.structure !== 'auto' || s.planning.trimDefaults !== 'auto') ? `<div style="font-size:11px;color:var(--text2);margin-top:4px">${[s.planning.variant !== 'auto' ? s.planning.variant : '', s.planning.density !== 'balanced' ? s.planning.density : '', s.planning.structure !== 'auto' ? s.planning.structure : '', s.planning.trimDefaults !== 'auto' ? s.planning.trimDefaults : ''].filter(Boolean).join(' · ')}</div>` : ''}
         </div>
         <div class="slide-actions">
           ${i>0?`<button onclick="event.stopPropagation();moveSlide(${i},-1)" title="Move up">&#9650;</button>`:''}
@@ -1208,7 +1326,7 @@
   }
   function addSlide(pattern) {
     const title = pattern==='divider' ? 'Part X: Section' : pattern==='cover' ? t('pn-cover') : t('pn-custom');
-    state.slides.push({pattern, title, content:'', chartData:'', metrics:'', partNum:'', speaker:'', image:null});
+    state.slides.push({pattern, title, content:'', chartData:'', metrics:'', partNum:'', speaker:'', image:null, planning: defaultPlanning(pattern)});
     renderSlides();
   }
   function addSlideAndRefresh(pattern) {
@@ -1234,6 +1352,12 @@
     document.getElementById('editorTitle').textContent = `Edit Slide ${i+1}`;
     document.getElementById('editSlideTitle').value = s.title;
     document.getElementById('editSlidePattern').value = s.pattern;
+    const planning = normalizePlanning(s.pattern, s.planning);
+    document.getElementById('editVariant').value = planning.variant;
+    document.getElementById('editDensity').value = planning.density;
+    document.getElementById('editStructure').value = planning.structure;
+    document.getElementById('editTrimDefaults').value = planning.trimDefaults;
+    document.getElementById('editFitNotes').value = planning.fitNotes;
     document.getElementById('editSlideContent').value = s.content;
     document.getElementById('editChartData').value = s.chartData;
     document.getElementById('editMetrics').value = s.metrics;
@@ -1261,11 +1385,21 @@
     s.metrics = document.getElementById('editMetrics').value;
     s.partNum = document.getElementById('editPartNum').value;
     s.speaker = document.getElementById('editSpeaker').value;
+    s.planning = normalizePlanning(s.pattern, {
+      variant: document.getElementById('editVariant').value,
+      density: document.getElementById('editDensity').value,
+      structure: document.getElementById('editStructure').value,
+      trimDefaults: document.getElementById('editTrimDefaults').value,
+      fitNotes: document.getElementById('editFitNotes').value.trim(),
+    });
   }
   function updateSlidePattern() {
     const pattern = document.getElementById('editSlidePattern').value;
     toggleDividerFields(pattern);
-    if(state.editingSlide>=0) state.slides[state.editingSlide].pattern = pattern;
+    if(state.editingSlide>=0) {
+      state.slides[state.editingSlide].pattern = pattern;
+      state.slides[state.editingSlide].planning = normalizePlanning(pattern, state.slides[state.editingSlide].planning);
+    }
     renderSlides();
   }
   function toggleDividerFields(pattern) {
@@ -1349,6 +1483,7 @@
         chartData: s.chartData,
         metrics: s.metrics,
         image: s.image ? { name: s.image.name, width: s.image.width, height: s.image.height, hasBase64: true } : null,
+        planning: normalizePlanning(s.pattern, s.planning),
       })),
       totalSlides: state.slides.length,
     };
@@ -1370,6 +1505,46 @@
     });
 
     showModal(t('jsonConfigurationTitle'), JSON.stringify(fullConfig, null, 2));
+  }
+
+  function getPatternBudget(slide) {
+    const planning = normalizePlanning(slide.pattern, slide.planning);
+    if (slide.pattern === 'cover' && planning.variant === 'cover-no-date') {
+      return 'Budget: title <= 10 words, subtitle <= 18 words, remove date/team/logo blocks unless they are required.';
+    }
+    if (slide.pattern === 'cover') {
+      return 'Budget: title <= 10 words, subtitle <= 18 words, team/date/logo blocks are optional and should not be kept by default if they add noise.';
+    }
+    if (slide.pattern === 'chart-metrics') {
+      return 'Budget: title <= 8 words, narrative <= 35 words, 3 primary metrics + 4 secondary metrics max, exact data should stay readable without shrinking type below the pattern baseline.';
+    }
+    if (slide.pattern === 'two-panel' && planning.variant === 'analysis-4-card-academic') {
+      return 'Budget: prefer a 2x2 academic analysis layout, 4 cards max, each card title <= 6 words, each card body <= 28 words.';
+    }
+    if (slide.pattern === 'two-panel' || slide.pattern === 'three-col' || slide.pattern === 'table' || slide.pattern === 'matrix') {
+      return 'Budget: use this for genuine comparisons, keep each column/panel concise, and avoid mixing dense chart content with long narrative blocks.';
+    }
+    if (slide.pattern === 'quote' || slide.pattern === 'bigstat') {
+      return 'Budget: statement slide only, no dense supporting paragraph, use this for one idea that must land immediately.';
+    }
+    if (slide.pattern === 'closing' && planning.variant === 'closing-summary-wide') {
+      return 'Budget: final takeaway <= 16 words, 3 recurring takeaways max, use a wide recap layout instead of thank-you/contact cards.';
+    }
+    if (slide.pattern === 'closing') {
+      return 'Budget: choose between CTA/contact and summary-wide academic recap. Do not force contact cards if the deck is academic.';
+    }
+    return 'Budget: keep the title concise, maintain clear card count discipline, and switch patterns if the content only fits after aggressive font or spacing compression.';
+  }
+
+  function formatPlanningLines(slide) {
+    const planning = normalizePlanning(slide.pattern, slide.planning);
+    const lines = [];
+    if (planning.variant !== 'auto') lines.push(`Variant: ${planning.variant}`);
+    if (planning.density !== 'balanced') lines.push(`Density: ${planning.density}`);
+    if (planning.structure !== 'auto') lines.push(`Structure bias: ${planning.structure}`);
+    if (planning.trimDefaults !== 'auto') lines.push(`Trim defaults: ${planning.trimDefaults}`);
+    if (planning.fitNotes) lines.push(`Fit notes: ${planning.fitNotes}`);
+    return lines;
   }
 
   function exportPrompt() {
@@ -1395,6 +1570,8 @@
       if(s.pattern==='divider') {
         prompt += `Part: ${s.partNum}\nSpeaker: ${s.speaker}\n`;
       }
+      formatPlanningLines(s).forEach(line => { prompt += `${line}\n`; });
+      prompt += `${getPatternBudget(s)}\n`;
       if(s.image) {
         prompt += `Image asset: ${s.image.name} (${s.image.width}x${s.image.height}px, uploaded in builder; base64 is NOT included in this prompt)\n`;
       }
@@ -1402,6 +1579,20 @@
       if(s.chartData) prompt += `Chart Data: ${s.chartData}\n`;
       if(s.metrics) prompt += `Metrics: ${s.metrics}\n`;
     });
+
+    prompt += `\n## Pattern Fit Checklist\n`;
+    prompt += `Before writing HTML, validate every slide against these questions:\n`;
+    prompt += `- Is the slide information-dense or statement-led?\n`;
+    prompt += `- Does it need a horizontal, vertical, or grid structure?\n`;
+    prompt += `- Should date, team, logo, CTA, or contact blocks be removed instead of merely shrunk?\n`;
+    prompt += `- If a recurring academic explanation appears across multiple slides, prefer a repeatable academic layout instead of generic pitch storytelling.\n`;
+    prompt += `- If a slide would require 3 structural debugger tweaks later, choose a better pattern now.\n`;
+
+    prompt += `\n## Academic Variants\n`;
+    prompt += `Keep the existing pattern names, but use these variants when they fit better:\n`;
+    prompt += `- cover-no-date: academic or course cover with optional date/team/logo removal\n`;
+    prompt += `- analysis-4-card-academic: recurring comparison/lesson/policy analysis in a 4-card academic grid\n`;
+    prompt += `- closing-summary-wide: recap + recurring pattern + final takeaway instead of thank-you/contact CTA\n`;
 
     const needsChartGuidance = config.slides.some(slide =>
       Boolean((slide.chartData || '').trim()) || ['chart-metrics','two-panel','three-col','table','matrix','timeline','process'].includes(slide.pattern)
@@ -1426,7 +1617,10 @@
       prompt += `No uploaded logo or images were attached in the builder.\n`;
     }
 
-    prompt += `\n## Instructions\nRead the html-slides skill first. Then read references/skeleton.md for the HTML template, references/palettes.md for the theme CSS variables (use the ${config.theme} palette), and references/components.md for slide patterns. Generate the complete single-file HTML presentation following the slide structure above. Use the ${config.theme} palette.\n\n## Image Embedding Rules\n`;
+    prompt += `\n## Instructions\nRead the html-slides skill first. Then read references/skeleton.md for the HTML template, references/palettes.md for the theme CSS variables (use the ${config.theme} palette), and references/components.md for slide patterns. Generate the complete single-file HTML presentation following the slide structure above. Use the ${config.theme} palette.\n`;
+    prompt += `Do not rely on debugger-style rescue edits as a first-line solution. Respect the pattern budget for each slide, and switch to a better-fitting pattern whenever the content density or academic framing demands it.\n`;
+    prompt += `Prefer academic defaults over pitch defaults when the content is a course deck, research deck, class final, or analytical presentation: cover may omit date/team/logo, and closing may use summary-wide instead of CTA.\n`;
+    prompt += `Use a non-ghosting hidden-slide strategy. Prefer display-gated visibility over opacity + visibility cross-fades when there is any risk of slide ghosting.\n\n## Image Embedding Rules\n`;
     prompt += `1. Analyze each referenced image's dimensions (width x height) to determine the best embedding strategy.\n`;
     prompt += `2. Wide images (landscape): use full-width or split layouts (imgtext pattern) with the image on one side.\n`;
     prompt += `3. Tall images (portrait): use vertical alignment or side-by-side with text wrapping.\n`;
@@ -1473,11 +1667,11 @@
       {name:'Daniel Ho', role:'Roadmap'}
     ];
     state.slides = [
-      {pattern:'cover', title:'HKUCoin Growth Story', content:'Opening slide with title, subtitle, team members, and date.', chartData:'', metrics:'', partNum:'', speaker:'', image:null},
-      {pattern:'divider', title:'Part 1: Why Now', content:'', chartData:'', metrics:'', partNum:'Part 1', speaker:'Alice Chan', image:null},
-      {pattern:'chart-metrics', title:'Traction Snapshot', content:'Show monthly active users and transaction growth versus benchmark expectations.', chartData:'Jan|1200, Feb|1900, Mar|2800, Apr|4100', metrics:'4100 | Monthly Active Users\n68% | 3-Month Growth\n12.4% | Conversion Rate', partNum:'', speaker:'', image:null},
-      {pattern:'two-panel', title:'Current State vs Target State', content:'Left panel explains current usage bottlenecks; right panel explains the target product experience after the next release.', chartData:'', metrics:'', partNum:'', speaker:'', image:null},
-      {pattern:'closing', title:'Next 90 Days', content:'Summarize roadmap, owners, and call to action for stakeholders.', chartData:'', metrics:'', partNum:'', speaker:'', image:null}
+      {pattern:'cover', title:'HKUCoin Growth Story', content:'Opening slide with title, subtitle, and a clean academic framing. Remove date/team/logo blocks unless they add real value.', chartData:'', metrics:'', partNum:'', speaker:'', image:null, planning:{variant:'cover-no-date', density:'balanced', structure:'vertical', trimDefaults:'remove', fitNotes:'Academic cover without startup-pitch clutter.'}},
+      {pattern:'divider', title:'Part 1: Why Now', content:'', chartData:'', metrics:'', partNum:'Part 1', speaker:'Alice Chan', image:null, planning:defaultPlanning('divider')},
+      {pattern:'chart-metrics', title:'Traction Snapshot', content:'Show monthly active users and transaction growth versus benchmark expectations with a tight metric budget.', chartData:'Jan|1200, Feb|1900, Mar|2800, Apr|4100', metrics:'4100 | Monthly Active Users\n68% | 3-Month Growth\n12.4% | Conversion Rate', partNum:'', speaker:'', image:null, planning:{variant:'auto', density:'dense', structure:'horizontal', trimDefaults:'auto', fitNotes:'Keep within 3 key metrics plus compact secondary row.'}},
+      {pattern:'two-panel', title:'Current State vs Target State', content:'Use an academic recurring comparison layout rather than a generic sales-style split.', chartData:'', metrics:'', partNum:'', speaker:'', image:null, planning:{variant:'analysis-4-card-academic', density:'balanced', structure:'grid', trimDefaults:'auto', fitNotes:'Prefer recurring 4-card academic framing if comparison expands.'}},
+      {pattern:'closing', title:'Final Takeaway', content:'Summarize the recurring framework, final lesson, and next-step takeaway without CTA or contact cards.', chartData:'', metrics:'', partNum:'', speaker:'', image:null, planning:{variant:'closing-summary-wide', density:'statement', structure:'horizontal', trimDefaults:'remove', fitNotes:'Academic closing recap, not a thank-you slide.'}}
     ];
     state.editingSlide = -1;
     document.getElementById('logoPreview').innerHTML = '';
@@ -1498,7 +1692,7 @@
     setTheme('amber-gold');
     state.logo = null; state.images = [];
     state.members = [{name:'',role:''}];
-    state.slides = [{pattern:'cover',title:'Cover',content:'',chartData:'',metrics:'',partNum:'',speaker:'',image:null}];
+    state.slides = [{pattern:'cover',title:'Cover',content:'',chartData:'',metrics:'',partNum:'',speaker:'',image:null,planning:defaultPlanning('cover')}];
     state.editingSlide = -1;
     document.getElementById('logoPreview').innerHTML = '';
     document.getElementById('imagesPreview').innerHTML = '';
@@ -1542,6 +1736,7 @@
             <div class="plan-pattern-tag">${patternNames[s.pattern] || s.pattern}</div>
             <div style="font-weight:600;color:var(--text)">${s.title || 'Untitled'}${s.image?'<span class="slide-has-img" style="margin-left:6px">IMG</span>':''}</div>
             ${s.content ? `<div style="color:var(--text2);font-size:12px;margin-top:2px">${s.content.substring(0, 80)}${s.content.length > 80 ? '...' : ''}</div>` : ''}
+            ${s.planning && (s.planning.variant !== 'auto' || s.planning.density !== 'balanced' || s.planning.structure !== 'auto' || s.planning.trimDefaults !== 'auto') ? `<div style="color:var(--accent);font-size:11px;margin-top:2px">${[s.planning.variant !== 'auto' ? s.planning.variant : '', s.planning.density !== 'balanced' ? s.planning.density : '', s.planning.structure !== 'auto' ? s.planning.structure : '', s.planning.trimDefaults !== 'auto' ? s.planning.trimDefaults : ''].filter(Boolean).join(' · ')}</div>` : ''}
             ${s.speaker ? `<div style="color:var(--accent);font-size:11px;margin-top:2px">Speaker: ${s.speaker}</div>` : ''}
           </div>
           <div style="display:flex;gap:4px;flex-shrink:0">
@@ -1574,20 +1769,23 @@
     prompt += `  "date": "Date",\n`;
     prompt += `  "members": [{"name": "Name", "role": "Role"}],\n`;
     prompt += `  "slides": [\n`;
-    prompt += `    {"pattern": "cover", "title": "Title", "content": "Description of what this slide should contain"},\n`;
+    prompt += `    {"pattern": "cover", "title": "Title", "content": "Description of what this slide should contain", "planning": {"variant": "cover-no-date", "density": "balanced", "structure": "vertical", "trimDefaults": "remove", "fitNotes": "Academic cover without date/team noise"}},\n`;
     prompt += `    {"pattern": "divider", "title": "Section Title", "partNum": "Part 1", "speaker": "Name"},\n`;
-    prompt += `    {"pattern": "chart-metrics", "title": "Analysis", "content": "Description", "chartData": "Data description or values", "metrics": "metric1 | label1\\nmetric2 | label2"},\n`;
+    prompt += `    {"pattern": "chart-metrics", "title": "Analysis", "content": "Description", "chartData": "Data description or values", "metrics": "metric1 | label1\\nmetric2 | label2", "planning": {"variant": "auto", "density": "dense", "structure": "horizontal", "trimDefaults": "auto", "fitNotes": "Data-heavy slide, keep metrics within pattern budget"}},\n`;
     prompt += `    ...\n`;
-    prompt += `    {"pattern": "closing", "title": "Thank You", "content": "Closing message"}\n`;
+    prompt += `    {"pattern": "closing", "title": "Final Takeaway", "content": "Closing message", "planning": {"variant": "closing-summary-wide", "density": "statement", "structure": "horizontal", "trimDefaults": "remove", "fitNotes": "Academic recap instead of CTA"}}\n`;
     prompt += `  ]\n`;
     prompt += `}\n\n`;
     prompt += `## Rules\n`;
     prompt += `- First slide must always be "cover" pattern\n`;
     prompt += `- Use "divider" before each major section with speaker assignment\n`;
-    prompt += `- End with "closing" pattern\n`;
+    prompt += `- End with "closing" pattern, but use the academic variant when the deck is recap-driven instead of CTA-driven\n`;
     prompt += `- Match pattern choice to content: data-heavy = chart-metrics, comparisons = two-panel/three-col/table, steps = process/timeline, impact = bigstat/quote\n`;
     prompt += `- Each slide's "content" should describe what goes on that slide in detail\n`;
     prompt += `- For chart-metrics slides, include chartData and metrics fields\n`;
+    prompt += `- Add an optional planning object when academic framing or layout fit matters\n`;
+    prompt += `- Respect content budgets: long titles, too many cards, or dense narrative should trigger a different pattern rather than smaller fonts\n`;
+    prompt += `- Prefer academic variants for course, research, policy, or analytical decks\n`;
 
     showModal(t('planningPromptTitle'), prompt);
   }
@@ -1659,11 +1857,12 @@
       partNum: s.partNum || '',
       speaker: s.speaker || '',
       image: null, // images cannot be imported via JSON plan, must be uploaded manually
+      planning: normalizePlanning(validPatterns.includes(s.pattern) ? s.pattern : 'custom', s.planning),
     }));
 
     // Ensure first slide is cover
     if (state.slides.length > 0 && state.slides[0].pattern !== 'cover') {
-      state.slides.unshift({pattern:'cover', title: plan.title || 'Cover', content:'', chartData:'', metrics:'', partNum:'', speaker:'', image:null});
+      state.slides.unshift({pattern:'cover', title: plan.title || 'Cover', content:'', chartData:'', metrics:'', partNum:'', speaker:'', image:null, planning: defaultPlanning('cover')});
     }
     // Ensure no cover is duplicated
     const coverCount = state.slides.filter(s => s.pattern === 'cover').length;
